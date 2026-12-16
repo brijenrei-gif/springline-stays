@@ -147,12 +147,12 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
             {% for property in market_properties %}
             <div class="group flex flex-col bg-transparent overflow-hidden">
-                <a href="{{ property.booking_url }}" class="relative h-[300px] overflow-hidden rounded-2xl mb-6 block">
+                <a href="{{ property.page_url }}" class="relative h-[300px] overflow-hidden rounded-2xl mb-6 block">
                     <img src="{{ property.image_url | default('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80') }}" alt="{{ property.headline }}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
                 </a>
                 <div class="flex flex-col flex-grow">
                     <h3 class="font-heading text-2xl font-bold text-brand-cream mb-2 hover:text-brand-gold transition-colors">
-                        <a href="{{ property.booking_url }}">{{ property.headline }}</a>
+                        <a href="{{ property.page_url }}">{{ property.headline }}</a>
                     </h3>
                     
                     <!-- Clean Specs: Dot separated -->
@@ -176,7 +176,7 @@
                     {% endif %}
                     
                     <div class="mt-auto pt-4 border-t border-white/10">
-                        <a href="{{ property.booking_url }}" class="inline-flex items-center font-body text-sm font-semibold text-brand-cream hover:text-brand-gold transition-colors group">
+                        <a href="{{ property.page_url }}" class="inline-flex items-center font-body text-sm font-semibold text-brand-cream hover:text-brand-gold transition-colors group">
                             View Details 
                             <span class="ml-1 group-hover:translate-x-1 transition-transform">→</span>
                         </a>

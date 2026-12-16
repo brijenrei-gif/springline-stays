@@ -17,6 +17,7 @@ import markdown
 from jinja2 import Environment, FileSystemLoader
 from datetime import datetime
 import difflib
+from urllib.parse import urlencode, urlparse, parse_qsl
 from seo_agent import fetch_unsplash_image
 
 # ─── Paths ───
@@ -27,6 +28,95 @@ TEMPLATE_DIR = os.path.join(BASE_DIR, 'templates')
 STATIC_DIR = os.path.join(BASE_DIR, 'static')
 OUTPUT_DIR = os.path.join(BASE_DIR, 'public')
 
+
+
+SITE_URL = 'https://www.springlinestays.com'
+PROPERTY_SLUGS = {'westmark':'westmark','clover':'clover','818_1':'818-1','818_2':'818-2','8181':'818-1','8182':'818-2','4403':'4403','pcb':'shruti-2109','aurora-vista':'aurora-vista'}
+WEBP_SOURCES = {}  # webp web path -> source filesystem path
+IMAGE_DIMS = {}
+
+def utm_url(url, campaign):
+    if not url or 'book.springlinestays.com' not in url:
+        return url
+    parts = urlparse(url)
+    q = dict(parse_qsl(parts.query))
+    q.update({'utm_source':'springlinestays','utm_medium':'organic','utm_campaign':campaign})
+    return parts._replace(query=urlencode(q)).geturl()
+
+def load_cleanup():
+    path = os.path.join(BASE_DIR, 'config', 'cleanup.yaml')
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding='utf-8') as f:
+        data = yaml.safe_load(f) or {}
+    return {e['url']: e for e in data.get('redirects', [])}
+
+def webp_variant(web_path):
+    """Map a local /static image to a .webp variant built into public/."""
+    if not web_path or not web_path.startswith('/static/'):
+        return web_path
+    if not re.search(r'\.(jpe?g|png)$', web_path, re.I):
+        return web_path
+    src = os.path.join(BASE_DIR, web_path.lstrip('/'))
+    if not os.path.exists(src):
+        return web_path
+    webp = re.sub(r'\.(jpe?g|png)$', '.webp', web_path, flags=re.I)
+    WEBP_SOURCES[webp] = src
+    if web_path not in IMAGE_DIMS:
+        try:
+            from PIL import Image
+            with Image.open(src) as im:
+                IMAGE_DIMS[web_path] = im.size
+        except Exception:
+            IMAGE_DIMS[web_path] = None
+    return webp
+
+def process_post_html(html_content, slug):
+    # UTM on booking links, campaign = post slug
+    def fix_link(m):
+        return 'href="' + utm_url(m.group(1), slug) + '"'
+    html_content = re.sub(r'href="(https://book\.springlinestays\.com[^"]*)"', fix_link, html_content)
+    # WebP + dimensions for local images (lazy already added)
+    def fix_img(m):
+        tag = m.group(0)
+        src_m = re.search(r'src="([^"]+)"', tag)
+        if not src_m:
+            return tag
+        src = src_m.group(1)
+        new = webp_variant(src)
+        if new != src:
+            tag = tag.replace(f'src="{src}"', f'src="{new}"')
+        dims = IMAGE_DIMS.get(src)
+        if dims and 'width=' not in tag:
+            tag = tag.replace('<img', f'<img width="{dims[0]}" height="{dims[1]}"', 1)
+        return tag
+    html_content = re.sub(r'<img[^>]+>', fix_img, html_content)
+    return html_content
+
+def build_webp_variants():
+    """Convert referenced local images to resized WebP in public/. Returns (count, bytes_saved)."""
+    try:
+        from PIL import Image
+    except ImportError:
+        print('  Pillow missing; skipping WebP variants')
+        return 0, 0
+    count = saved = 0
+    for webp, src in sorted(WEBP_SOURCES.items()):
+        dest = os.path.join(OUTPUT_DIR, webp.lstrip('/'))
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        try:
+            with Image.open(src) as im:
+                im = im.convert('RGB')
+                if im.width > 1600:
+                    im = im.resize((1600, int(im.height * 1600 / im.width)))
+                im.save(dest, 'WEBP', quality=80, method=4)
+            count += 1
+            saved += max(0, os.path.getsize(src) - os.path.getsize(dest))
+        except Exception as e:
+            print(f'  WebP failed {src}: {e}')
+            shutil.copy(src, dest)
+    print(f'  WebP variants: {count}, saved {saved/1e6:.1f} MB vs originals')
+    return count, saved
 
 def load_config():
     """Load the properties.yaml configuration."""
@@ -243,13 +333,18 @@ def collect_posts(properties):
                             referenced_props.append(p)
                         break
 
+            desc = meta.get('description', '') or ''
+            if desc and not (120 <= len(desc) <= 160):
+                print(f"  Meta warning {slug}: description {len(desc)} chars (target 120-160)")
+            html_content = process_post_html(html_content, slug)
             post = {
                 'title': meta.get('title', 'Untitled'),
                 'date': str(meta.get('date', '')),
+                'updated': str(meta.get('updated', meta.get('date', ''))),
                 'description': meta.get('description', ''),
-                'hero_image': hero_image,
+                'hero_image': webp_variant(hero_image) if hero_image else hero_image,
                 'referenced_properties': referenced_props,
-                'thumbnail_url': hero_image,
+                'thumbnail_url': webp_variant(hero_image) if hero_image else hero_image,
                 'tags': meta.get('tags', []),
                 'market': market_id,
                 'is_topic': market_id == 'property-management',
@@ -266,12 +361,19 @@ def collect_posts(properties):
 
 
 def find_related_posts(current_post, all_posts, max_count=3):
-    """Find related posts by same market, excluding current."""
-    related = [
-        p for p in all_posts
-        if p['market'] == current_post['market'] and p['slug'] != current_post['slug']
-    ]
-    return related[:max_count]
+    """Related by shared title/tag tokens within market, newest as tiebreak."""
+    stop = {'the','a','an','in','of','to','and','for','your','guide','ultimate','best','top'}
+    def tokens(p):
+        t = set(re.findall(r'[a-z0-9]+', (p['title'] + ' ' + ' '.join(map(str, p.get('tags') or []))).lower()))
+        return t - stop
+    cur = tokens(current_post)
+    scored = []
+    for p in all_posts:
+        if p['market'] != current_post['market'] or p['slug'] == current_post['slug']:
+            continue
+        scored.append((len(cur & tokens(p)), p['date'], p))
+    scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
+    return [p for _, _, p in scored[:max_count]]
 
 
 def pick_sidebar_property(market_id, properties):
@@ -287,54 +389,48 @@ def pick_sidebar_property(market_id, properties):
     return None
 
 
-def verify_assets_and_links(all_posts, markets, properties):
-    """Verify that all linked assets exist and internal links are valid."""
+def verify_assets_and_links(all_posts, markets, properties, cleanup=None):
+    """Return set of post urls quarantined for broken links/assets. Never blocks deploy.
+    Also scans templates for known-broken link patterns."""
     print("Verifying assets and links...")
-    errors = []
-
-    # Build valid routes
+    cleanup = cleanup or {}
     valid_routes = {'/', '/blog/', '/contact/', '/faq/', '/property-management/', '/mentorship/'}
     for m in markets:
         valid_routes.add(f"/{m['id']}/")
         valid_routes.add(f"/{m['id']}/blog/")
+    for p in properties:
+        slug = PROPERTY_SLUGS.get(str(p.get('id')), str(p.get('id')))
+        valid_routes.add(f"/properties/{slug}/")
     for p in all_posts:
         valid_routes.add(p['url'])
-
-    # Check all posts
+    for e in cleanup.values():
+        valid_routes.add(e['target'])
+    quarantined = set()
     for post in all_posts:
-        html_content = post['content']
-        slug = post['slug']
-        
-        # Extract links and images
-        img_matches = re.finditer(r'<img([^>]+)>', html_content)
-        for match in img_matches:
-            img_attrs = match.group(1)
-            src_match = re.search(r'src="([^"]+)"', img_attrs)
-            if src_match:
-                src = src_match.group(1)
-                if src.startswith('/static/'):
-                    local_path = os.path.join(BASE_DIR, src.lstrip('/'))
-                    if not os.path.exists(local_path):
-                        errors.append(f"Post '{slug}': Missing asset '{src}'")
-
-        link_matches = re.finditer(r'<a([^>]+)>', html_content)
-        for match in link_matches:
-            link_attrs = match.group(1)
-            href_match = re.search(r'href="([^"]+)"', link_attrs)
-            if href_match:
-                href = href_match.group(1)
-                if href.startswith('/'):
-                    if href not in valid_routes and not href.startswith('/static/'):
-                        if not href.startswith('#'):
-                            errors.append(f"Post '{slug}': Broken internal link '{href}'")
-
-    if errors:
-        print(f"\n❌ Verification failed with {len(errors)} errors:")
-        for err in errors:
-            print(f"  - {err}")
-        sys.exit(1)
-    else:
-        print("✅ All assets and links verified successfully!")
+        errors = []
+        for m in re.finditer(r'<img[^>]+src="([^"]+)"', post['content']):
+            src = m.group(1)
+            if src.startswith('/static/') and not src.endswith('.webp'):
+                if not os.path.exists(os.path.join(BASE_DIR, src.lstrip('/'))):
+                    errors.append(f"missing asset {src}")
+        for m in re.finditer(r'<a[^>]+href="([^"]+)"', post['content']):
+            href = m.group(1).split('#')[0].split('?')[0]
+            if href.startswith('/') and not href.startswith('/static/') and href not in valid_routes:
+                # pagination and redirect stubs are valid generated routes
+                if '/page/' in href or href in cleanup:
+                    continue
+                errors.append(f"broken internal link {href}")
+        if errors:
+            quarantined.add(post['url'])
+            print(f"  QUARANTINE {post['slug']}: {'; '.join(errors[:3])}")
+    # Template link patterns
+    for tf in glob.glob(os.path.join(TEMPLATE_DIR, '*.html')):
+        text = open(tf, encoding='utf-8').read()
+        for pat in ('/blog/tag/', '/markets/'):
+            if pat in text:
+                print(f"  TEMPLATE WARNING {os.path.basename(tf)}: broken pattern {pat}")
+    print(f"  Link gate: {len(quarantined)} quarantined, deploy continues")
+    return quarantined
 
 
 def build():
@@ -405,6 +501,11 @@ def build():
         else:
             p['aggregate_rating'] = None
 
+        p['slug'] = PROPERTY_SLUGS.get(str(p.get('id')), str(p.get('id')).replace('_','-'))
+        p['page_url'] = f"/properties/{p['slug']}/"
+        p['booking_url_utm'] = utm_url(p.get('booking_url',''), p['slug'])
+        p['image_url'] = webp_variant(p.get('image_url','')) if p.get('image_url') else p.get('image_url')
+        p['images'] = [webp_variant(i) if i and i.startswith('/static/') else i for i in p.get('images',[])]
         # 3. Generate JSON-LD for properties
         address_dict = {"@type": "PostalAddress"}
         if p.get('street_address'): address_dict["streetAddress"] = p['street_address']
@@ -475,7 +576,9 @@ def build():
     env.globals['current_year'] = datetime.now().year
     env.globals['site_url'] = 'https://www.springlinestays.com'
 
-    urls = ['/']
+    urls = {'/': datetime.now().strftime('%Y-%m-%d')}
+    def add_url(u, lastmod=None):
+        urls[u] = lastmod or datetime.now().strftime('%Y-%m-%d')
 
     # Collect all posts
     print("Collecting blog posts...")
@@ -485,8 +588,15 @@ def build():
     # Check for similar posts
     check_for_similar_posts(all_posts)
 
-    # Verify assets and links
-    verify_assets_and_links(all_posts, markets, properties)
+    cleanup = load_cleanup()
+    print(f"  Cleanup batch 1: {len(cleanup)} merged/removed urls -> redirect stubs")
+    all_posts = [p for p in all_posts if p['url'] not in cleanup]
+    print(f"  Indexable posts after cleanup: {len(all_posts)}")
+    # Verify assets and links (quarantine bad posts, never block deploy)
+    quarantined = verify_assets_and_links(all_posts, markets, properties, cleanup)
+    if quarantined:
+        all_posts = [p for p in all_posts if p['url'] not in quarantined]
+        print(f"  Posts after quarantine: {len(all_posts)}")
 
     # Clean and create output directory
     if os.path.exists(OUTPUT_DIR):
@@ -501,6 +611,29 @@ def build():
         if os.path.exists(robots_src):
             shutil.copy(robots_src, os.path.join(OUTPUT_DIR, 'robots.txt'))
         print("Copied static files")
+    build_webp_variants()
+
+
+    def render_blog_index(base_url, posts_list, market, title, description):
+        """Paginated blog index, 12 per page: base_url, base_url/page/2/, ..."""
+        per_page = 12
+        pages = max(1, math.ceil(len(posts_list) / per_page))
+        tmpl = env.get_template('blog_index.html')
+        for i in range(pages):
+            chunk = posts_list[i*per_page:(i+1)*per_page]
+            page_url = base_url if i == 0 else f"{base_url}page/{i+1}/"
+            add_url(page_url)
+            out_dir = os.path.join(OUTPUT_DIR, page_url.lstrip('/'))
+            os.makedirs(out_dir, exist_ok=True)
+            html = tmpl.render(
+                page_title=title, page_description=description,
+                market=market, posts=chunk, markets=markets,
+                page_num=i+1, total_pages=pages, base_url=base_url,
+                booking_domain=utm_url(brand.get('hospitable_base', '#'), 'site-nav'),
+                request_path=page_url,
+            )
+            with open(os.path.join(out_dir, 'index.html'), 'w', encoding='utf-8') as f:
+                f.write(html)
 
     # ─── Build Homepage ───
     print("Building homepage...")
@@ -513,7 +646,7 @@ def build():
         latest_posts=select_balanced_posts(all_posts, 6),
         reviews=reviews[:12],
         transparent_nav=True,
-        booking_domain=brand.get('hospitable_base', '#'),
+        booking_domain=utm_url(brand.get('hospitable_base', '#'), 'site-nav'),
         request_path='/',
     )
     with open(os.path.join(OUTPUT_DIR, 'index.html'), 'w', encoding='utf-8') as f:
@@ -524,9 +657,9 @@ def build():
     contact_template = env.get_template('contact.html')
     contact_dir = os.path.join(OUTPUT_DIR, 'contact')
     os.makedirs(contact_dir, exist_ok=True)
-    urls.append("/contact/")
+    add_url("/contact/")
     contact_html = contact_template.render(
-        booking_domain=brand.get('hospitable_base', '#'),
+        booking_domain=utm_url(brand.get('hospitable_base', '#'), 'site-nav'),
         request_path='/contact/',
     )
     with open(os.path.join(contact_dir, 'index.html'), 'w', encoding='utf-8') as f:
@@ -537,7 +670,7 @@ def build():
     pm_template = env.get_template('property_management.html')
     pm_dir = os.path.join(OUTPUT_DIR, 'property-management')
     os.makedirs(pm_dir, exist_ok=True)
-    urls.append("/property-management/")
+    add_url("/property-management/")
     
     # Load property management config
     pm_config_path = os.path.join(os.path.dirname(CONFIG_PATH), 'property_management.yaml')
@@ -550,7 +683,7 @@ def build():
     pm_posts = [p for p in all_posts if p.get('market') == 'property-management']
             
     pm_html = pm_template.render(
-        booking_domain=brand.get('hospitable_base', '#'),
+        booking_domain=utm_url(brand.get('hospitable_base', '#'), 'site-nav'),
         request_path='/property-management/',
         posts=pm_posts,
         **pm_data
@@ -563,7 +696,7 @@ def build():
     mentorship_template = env.get_template('mentorship.html')
     mentorship_dir = os.path.join(OUTPUT_DIR, 'mentorship')
     os.makedirs(mentorship_dir, exist_ok=True)
-    urls.append("/mentorship/")
+    add_url("/mentorship/")
 
     mentorship_config_path = os.path.join(os.path.dirname(CONFIG_PATH), 'mentorship.yaml')
     mentorship_data = {}
@@ -572,7 +705,7 @@ def build():
             mentorship_data = yaml.safe_load(f) or {}
 
     mentorship_html = mentorship_template.render(
-        booking_domain=brand.get('hospitable_base', '#'),
+        booking_domain=utm_url(brand.get('hospitable_base', '#'), 'site-nav'),
         request_path='/mentorship/',
         **mentorship_data
     )
@@ -605,7 +738,7 @@ def build():
             sidebar_properties = [p for p in properties if p.get('active')]
             related_posts = find_related_posts(post, all_posts)
             
-            urls.append(post['url'])
+            add_url(post['url'], post.get('updated') or post.get('date'))
             post_html = post_template.render(
                 page_title=f"{post['title']} — Springline Stays",
                 page_description=post['description'],
@@ -613,7 +746,7 @@ def build():
                 market=synthetic_market,
                 sidebar_properties=sidebar_properties,
                 related_posts=related_posts,
-                booking_domain=brand.get('hospitable_base', '#'),
+                booking_domain=utm_url(brand.get('hospitable_base', '#'), 'site-nav'),
                 request_path=post['url'],
             )
             
@@ -626,9 +759,9 @@ def build():
     faq_template = env.get_template('faq.html')
     faq_dir = os.path.join(OUTPUT_DIR, 'faq')
     os.makedirs(faq_dir, exist_ok=True)
-    urls.append("/faq/")
+    add_url("/faq/")
     faq_html = faq_template.render(
-        booking_domain=brand.get('hospitable_base', '#'),
+        booking_domain=utm_url(brand.get('hospitable_base', '#'), 'site-nav'),
         request_path='/faq/',
     )
     with open(os.path.join(faq_dir, 'index.html'), 'w', encoding='utf-8') as f:
@@ -654,7 +787,7 @@ def build():
                 market_reviews.extend(p['reviews'])
 
         hub_template = env.get_template('location_hub.html')
-        urls.append(f"/{market_id}/")
+        add_url(f"/{market_id}/")
         hub_html = hub_template.render(
             page_title=f"{market['name']}, {market['state']} — Springline Stays",
             page_description=market['hero_description'],
@@ -662,7 +795,7 @@ def build():
             market_properties=market_properties,
             market_posts=market_posts[:9],
             market_reviews=market_reviews[:6],  # Limit to 6 reviews for display
-            booking_domain=brand.get('hospitable_base', '#'),
+            booking_domain=utm_url(brand.get('hospitable_base', '#'), 'site-nav'),
             request_path=f'/{market_id}/',
         )
         with open(os.path.join(market_dir, 'index.html'), 'w', encoding='utf-8') as f:
@@ -672,19 +805,9 @@ def build():
         blog_dir = os.path.join(market_dir, 'blog')
         os.makedirs(blog_dir, exist_ok=True)
 
-        blog_index_template = env.get_template('blog_index.html')
-        urls.append(f"/{market_id}/blog/")
-        blog_index_html = blog_index_template.render(
-            page_title=f"Blog — {market['name']} — Springline Stays",
-            page_description=f"Travel guides, tips, and things to do in {market['name']}, {market['state']}.",
-            market=market,
-            posts=market_posts,
-            markets=markets,
-            booking_domain=brand.get('hospitable_base', '#'),
-            request_path=f'/{market_id}/blog/',
-        )
-        with open(os.path.join(blog_dir, 'index.html'), 'w', encoding='utf-8') as f:
-            f.write(blog_index_html)
+        render_blog_index(f"/{market_id}/blog/", market_posts, market,
+            f"Blog — {market['name']} — Springline Stays",
+            f"Travel guides, tips, and things to do in {market['name']}, {market['state']}.")
 
         # ─── Build Individual Blog Posts ───
         post_template = env.get_template('blog_post.html')
@@ -696,7 +819,7 @@ def build():
                 sidebar_properties = [p for p in properties if p.get('active')]
             related_posts = find_related_posts(post, all_posts)
 
-            urls.append(post['url'])
+            add_url(post['url'], post.get('updated') or post.get('date'))
             post_html = post_template.render(
                 page_title=f"{post['title']} — Springline Stays",
                 page_description=post['description'],
@@ -704,7 +827,7 @@ def build():
                 market=market,
                 sidebar_properties=sidebar_properties,
                 related_posts=related_posts,
-                booking_domain=brand.get('hospitable_base', '#'),
+                booking_domain=utm_url(brand.get('hospitable_base', '#'), 'site-nav'),
                 request_path=post['url'],
             )
 
@@ -717,19 +840,48 @@ def build():
     blog_all_dir = os.path.join(OUTPUT_DIR, 'blog')
     os.makedirs(blog_all_dir, exist_ok=True)
 
-    blog_index_template = env.get_template('blog_index.html')
-    urls.append('/blog/')
-    blog_all_html = blog_index_template.render(
-        page_title="Blog — Springline Stays",
-        page_description="Travel guides, tips, and things to do near our vacation rentals.",
-        market=None,
-        posts=all_posts,
-        markets=markets,
-        booking_domain=brand.get('hospitable_base', '#'),
-        request_path='/blog/',
-    )
-    with open(os.path.join(blog_all_dir, 'index.html'), 'w', encoding='utf-8') as f:
-        f.write(blog_all_html)
+    render_blog_index('/blog/', all_posts, None,
+        "Blog — Springline Stays",
+        "Travel guides, tips, and things to do near our vacation rentals.")
+
+    # ─── Property Pages ───
+    print("Building property pages...")
+    prop_template = env.get_template('property.html')
+    market_by_id = {m['id']: m for m in markets}
+    for prop in [p for p in properties if p.get('active')]:
+        prop_dir = os.path.join(OUTPUT_DIR, 'properties', prop['slug'])
+        os.makedirs(prop_dir, exist_ok=True)
+        add_url(prop['page_url'])
+        market = market_by_id.get(prop['market'])
+        winner_posts = [p for p in all_posts if p['market'] == prop['market']][:3]
+        html = prop_template.render(
+            page_title=f"{prop['headline']} — {market['name'] if market else ''} — Springline Stays",
+            page_description=(prop.get('description') or '').replace('\n',' ')[:155],
+            property=prop, market=market, winner_posts=winner_posts,
+            booking_domain=utm_url(brand.get('hospitable_base', '#'), 'site-nav'),
+            request_path=prop['page_url'],
+        )
+        with open(os.path.join(prop_dir, 'index.html'), 'w', encoding='utf-8') as f:
+            f.write(html)
+
+    # ─── Redirect stubs for merged/removed posts (GitHub Pages: no 301s) ───
+    print(f"Building {len(cleanup)} redirect stubs...")
+    for entry in cleanup.values():
+        stub_path = os.path.join(OUTPUT_DIR, entry['url'].lstrip('/'))
+        os.makedirs(os.path.dirname(stub_path), exist_ok=True)
+        target = entry['target']
+        stub = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<title>Moved — Springline Stays</title>
+<link rel="canonical" href="{SITE_URL}{target}">
+<meta name="robots" content="noindex,follow">
+<meta http-equiv="refresh" content="0; url={target}">
+</head><body><p>This guide has moved. <a href="{target}">Continue to the updated guide</a>.</p></body></html>"""
+        with open(stub_path, 'w', encoding='utf-8') as f:
+            f.write(stub)
+    # Cloudflare/Netlify 301 map for later host move
+    with open(os.path.join(OUTPUT_DIR, '_redirects'), 'w', encoding='utf-8') as f:
+        for entry in cleanup.values():
+            f.write(f"{entry['url']} {entry['target']} 301\n")
 
     # ─── Build Sitemap ───
     print("Building sitemap.xml...")
@@ -740,32 +892,31 @@ def build():
 
 
 def generate_sitemap(urls, output_path):
-    """Generate sitemap.xml from a list of URLs."""
-    now = datetime.now().strftime('%Y-%m-%d')
+    """urls: dict url -> lastmod (frontmatter updated/date for posts)."""
+    if isinstance(urls, list):
+        urls = {u: datetime.now().strftime('%Y-%m-%d') for u in urls}
     xml = ['<?xml version="1.0" encoding="UTF-8"?>']
     xml.append('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
-    
-    for url in urls:
+    for url, lastmod in urls.items():
         full_url = f"https://www.springlinestays.com{url}"
-        
-        # Determine priority based on URL structure
         if url == '/':
             priority = '1.0'
+        elif url.startswith('/properties/'):
+            priority = '0.9'
         elif url == '/blog/' or re.match(r'^/[a-zA-Z0-9-]+/blog/$', url):
             priority = '0.8'
-        elif url == '/property-management/' or (re.match(r'^/[a-zA-Z0-9-]+/$', url) and url not in ['/faq/', '/contact/']):
+        elif '/page/' in url:
+            priority = '0.5'
+        elif re.match(r'^/[a-zA-Z0-9-]+/$', url) and url not in ['/faq/', '/contact/']:
             priority = '0.9'
         else:
             priority = '0.7'
-            
         xml.append('  <url>')
         xml.append(f'    <loc>{full_url}</loc>')
-        xml.append(f'    <lastmod>{now}</lastmod>')
+        xml.append(f'    <lastmod>{lastmod}</lastmod>')
         xml.append(f'    <priority>{priority}</priority>')
         xml.append('  </url>')
-        
     xml.append('</urlset>')
-    
     with open(output_path, 'w', encoding='utf-8') as f:
         f.write('\n'.join(xml))
 

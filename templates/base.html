@@ -11,8 +11,8 @@
     <!-- Open Graph Meta Tags -->
     <meta property="og:title" content="{% block og_title %}{{ self.title() }}{% endblock %}">
     <meta property="og:description" content="{% block og_description %}{{ self.description() }}{% endblock %}">
-    <meta property="og:image" content="{% block og_image %}/static/images/og-image.jpg{% endblock %}">
-    <meta property="og:url" content="{% block og_url %}{{ request.url if request else '' }}{% endblock %}">
+    <meta property="og:image" content="{% block og_image %}https://www.springlinestays.com/static/images/og-image.jpg{% endblock %}">
+    <meta property="og:url" content="{% block og_url %}{{ site_url|default('https://www.springlinestays.com') }}{{ request_path|default('/') }}{% endblock %}">
     <meta property="og:type" content="{% block og_type %}website{% endblock %}">
     <meta property="og:site_name" content="Springline Stays">
 

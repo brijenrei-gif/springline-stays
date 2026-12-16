@@ -152,7 +152,7 @@
                 <div class="mt-16 pt-8 border-t border-white/10">
                     <div class="flex flex-wrap gap-3">
                         {% for tag in post.tags %}
-                        <a href="/blog/tag/{{ tag | lower | replace(' ', '-') }}" class="px-5 py-2 bg-white/5 text-sm text-brand-cream/70 rounded-full font-body border border-white/10 hover:border-brand-gold hover:text-brand-gold transition duration-200 shadow-sm">
+                        <a href="/{{ post.market }}/blog/" class="px-5 py-2 bg-white/5 text-sm text-brand-cream/70 rounded-full font-body border border-white/10 hover:border-brand-gold hover:text-brand-gold transition duration-200 shadow-sm">
                             {{ tag }}
                         </a>
                         {% endfor %}
@@ -189,7 +189,7 @@
                                 </div>
                                 <div class="flex-grow">
                                     <h4 class="font-heading text-lg text-brand-cream hover:text-brand-gold transition-colors">
-                                        <a href="{{ prop.booking_url }}">{{ prop.headline }}</a>
+                                        <a href="{{ prop.page_url }}">{{ prop.headline }}</a>
                                     </h4>
                                     <div class="text-xs text-brand-cream/60 font-body mt-1">
                                         <span>{{ prop.guests }} Guests</span>
@@ -198,7 +198,7 @@
                                         <span class="text-brand-gold">&bull;</span>
                                         <span>{{ prop.baths }} Baths</span>
                                     </div>
-                                    <a href="{{ prop.booking_url }}" class="inline-block mt-2 text-sm font-semibold text-brand-gold hover:text-[#b08230] transition-colors">
+                                    <a href="{{ prop.booking_url_utm }}" class="inline-block mt-2 text-sm font-semibold text-brand-gold hover:text-[#b08230] transition-colors">
                                         Check Availability &rarr;
                                     </a>
                                 </div>

@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block description %}{{ page_description }}{% endblock %}
+{% block og_image %}{{ site_url }}{{ property.image_url if property.image_url and property.image_url.startswith('/') else property.image_url }}{% endblock %}
+{% block structured_data %}
+<script type="application/ld+json">{{ property.json_ld_str | safe }}</script>
+{% endblock %}
+{% block content %}
+<div class="bg-brand-charcoal pt-24 pb-12 px-4 border-b border-white/10">
+  <div class="max-w-7xl mx-auto">
+    <nav class="mb-4 flex flex-wrap font-body text-sm font-medium text-brand-cream/60 uppercase tracking-widest gap-2">
+      <a href="/" class="hover:text-brand-gold">Home</a><span>/</span>
+      {% if market %}<a href="/{{ market.id }}/" class="hover:text-brand-gold">{{ market.name }}</a><span>/</span>{% endif %}
+      <span class="text-brand-cream">{{ property.name }}</span>
+    </nav>
+    <h1 class="font-heading text-4xl md:text-5xl font-bold text-brand-cream">{{ property.headline }}</h1>
+    <p class="mt-3 font-body text-lg text-brand-cream/80">{{ property.guests }} guests · {{ property.bedrooms }} bedrooms · {{ property.bathrooms }} bathrooms{% if market %} · {{ market.name }}, {{ market.state }}{% endif %}</p>
+  </div>
+</div>
+<div class="max-w-7xl mx-auto px-4 py-12">
+  {% if property.images %}
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
+    {% for img in property.images[:6] %}
+    <img src="{{ img }}" alt="{{ property.headline }} photo {{ loop.index }}" class="w-full h-72 object-cover rounded-2xl" {% if loop.index > 1 %}loading="lazy"{% endif %}>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+    <div class="lg:col-span-2">
+      <h2 class="font-heading text-3xl font-bold text-brand-cream mb-4">About this home</h2>
+      <p class="font-body text-lg text-brand-cream/80 leading-relaxed">{{ property.description }}</p>
+      {% if property.amenities %}
+      <h3 class="font-heading text-2xl font-bold text-brand-cream mt-10 mb-4">Amenities</h3>
+      <ul class="grid grid-cols-2 gap-2 font-body text-brand-cream/80">
+        {% for a in property.amenities %}<li>{{ a }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+      {% if property.reviews %}
+      <h3 class="font-heading text-2xl font-bold text-brand-cream mt-10 mb-4">Guest reviews</h3>
+      {% for r in property.reviews[:3] %}
+      <blockquote class="border-l-4 border-brand-gold pl-4 mb-6 font-body text-brand-cream/80">{{ r.text }}<footer class="mt-2 text-sm text-brand-cream/60">{{ r.author }}</footer></blockquote>
+      {% endfor %}
+      {% endif %}
+      {% if winner_posts %}
+      <h3 class="font-heading text-2xl font-bold text-brand-cream mt-10 mb-4">Guides for your stay</h3>
+      <ul class="space-y-3 font-body">
+        {% for post in winner_posts %}<li><a href="{{ post.url }}" class="text-brand-gold hover:underline">{{ post.title }}</a></li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    <aside>
+      <div class="bg-white/5 rounded-2xl border border-white/10 p-6 sticky top-24">
+        <h3 class="font-heading text-2xl text-brand-cream mb-4">Book direct</h3>
+        <p class="font-body text-brand-cream/70 mb-6">Check live availability and book direct with Springline Stays.</p>
+        <a href="{{ property.booking_url_utm }}" class="block w-full text-center bg-brand-gold text-white font-body font-semibold py-3 rounded-md hover:bg-brand-gold/90">Check Availability</a>
+        {% if market %}<a href="/{{ market.id }}/" class="block text-center mt-4 font-body text-brand-gold hover:underline">More in {{ market.name }}</a>{% endif %}
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}
