@@ -544,6 +544,10 @@ Then write the full blog post in Markdown format. Do NOT include the title again
 
 
 def main():
+    # Daily generation stopped Dec 16, 2026 (Brijen). Reversible: BLOG_GENERATION_ENABLED=1
+    if os.environ.get('BLOG_GENERATION_ENABLED') != '1':
+        print('Blog generation is stopped (Dec 16, 2026). Set BLOG_GENERATION_ENABLED=1 to re-enable.')
+        return
     parser = argparse.ArgumentParser(description='Generate SEO blog posts for Springline Stays')
     parser.add_argument('--market', type=str, help='Target market ID (e.g., colorado-springs)')
     parser.add_argument('--count', type=int, default=1, help='Number of posts to generate')

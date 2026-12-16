@@ -72,45 +72,28 @@ markets:
       - question: "Are beach chairs and umbrellas provided?"
         answer: "Yes, we provide complimentary beach gear for our guests."
 
+  - id: whidbey-island
+    name: "Whidbey Island"
+    state: "WA"
+    tagline: "Ocean Views, Hot Tub & Puget Sound Calm"
+    hero_description: "Steps from the water on Whidbey Island, with sweeping Puget Sound views, whale watching, and a private hot tub under the stars."
+    image_url: "https://assets.hospitable.com/property_images/2288331/p4JWPJVZHiMnP5h68sCIH3fxmmLDppvHptVwkLqZ.jpg"
+    nearby_attractions:
+      - "Deception Pass State Park"
+      - "Coupeville"
+      - "Langley"
+      - "Fort Casey"
+      - "Ebey's Landing"
+      - "Oak Harbor"
+    faqs:
+      - question: "Is there air conditioning?"
+        answer: "No AC. The home has ceiling and portable fans and crisp Puget Sound air."
+      - question: "Is parking and EV charging available?"
+        answer: "Yes, free on-premise parking and a Level 2 EV charger (Tesla NACS and J1772)."
 
 
 properties:
   # ─── Colorado Springs ───
-  - id: arch
-    hospitable_id: "d4c293a8-c0f1-4284-8606-c5701ccc28ab"
-    name: "1112 Arch St"
-    headline: "Views | 2 mins to OCC | Fire Pit | Games | Pets"
-    market: colorado-springs
-    address: "1112 Arch Street, Colorado Springs, CO 80904"
-    street_address: "1112 Arch Street"
-    address_locality: "Colorado Springs"
-    address_region: "CO"
-    postal_code: "80904"
-    address_country: "US"
-    latitude: 38.8369971
-    longitude: -104.86596074
-    guests: 8
-    bedrooms: 3
-    bathrooms: 2
-    description: >
-      Mountain home walking distance to Old Colorado City and Red Rock Canyon trails.
-      Enjoy views of Pikes Peak from the second-floor porch or relax by the fire pit
-      in the fenced backyard. Pet-friendly!
-    booking_url: "https://book.springlinestays.com/property/views-2-mins-to-occ-fire-pit-games-pets"
-    airbnb_url: "https://www.airbnb.com/rooms/1405875216467506046"
-    amenities:
-      - "Mini-Golf"
-      - "Sauna"
-      - "Hot Tub"
-      - "Game Room"
-      - "Mountain Views"
-      - "Free Parking"
-      - "WiFi"
-      - "Full Kitchen"
-    image_dir: "static/images/properties/arch"
-    image_url: "/static/images/properties/arch/image_1.jpg"
-    active: true
-
   - id: westmark
     hospitable_id: "6ff9988e-3a56-4d98-bb0b-a1ab4a966df6"
     name: "26 Westmark"
@@ -302,4 +285,43 @@ properties:
       - "Full Kitchen"
     image_dir: "static/images/properties/pcb"
     image_url: "/static/images/properties/pcb/image_1.jpg"
+    active: true
+  # ─── Whidbey Island ───
+  # Data via Hospitable Dec 16, 2026. Direct-booking property page not yet live
+  # on book.springlinestays.com (checked Dec 16); booking_url points to booking
+  # root until Hospitable direct listing is published for Aurora Vista.
+  - id: aurora-vista
+    hospitable_id: "7319a5a5-0e0c-429c-969b-d4f218edcb80"
+    name: "Aurora Vista"
+    headline: "Ocean Views, Luxury Retreat w/ Hot Tub & Game Room"
+    market: whidbey-island
+    address: "Oak Harbor, WA 98277"
+    address_locality: "Oak Harbor"
+    address_region: "WA"
+    postal_code: "98277"
+    address_country: "US"
+    latitude: 48.2882561
+    longitude: -122.522186
+    guests: 10
+    bedrooms: 5
+    bathrooms: 3
+    description: >
+      Perched steps from the water on Whidbey Island with sweeping Puget Sound
+      views. Watch sunrise and whales from the living areas, unwind in the
+      outdoor hot tub, and play pool in the game room. No AC.
+    booking_url: "https://book.springlinestays.com/"
+    airbnb_url: ""
+    amenities:
+      - "Ocean Views"
+      - "Hot Tub"
+      - "Game Room"
+      - "Pool Table"
+      - "Fire Pit"
+      - "EV Charger"
+      - "Beach Access"
+      - "Free Parking"
+      - "WiFi"
+      - "Full Kitchen"
+    image_dir: "static/images/properties/aurora-vista"
+    image_url: "https://assets.hospitable.com/property_images/2288331/p4JWPJVZHiMnP5h68sCIH3fxmmLDppvHptVwkLqZ.jpg"
     active: true
