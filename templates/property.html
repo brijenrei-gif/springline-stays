@@ -15,6 +15,27 @@
     </nav>
     <h1 class="font-heading text-4xl md:text-5xl font-bold text-brand-cream">{{ property.headline }}</h1>
     <p class="mt-3 font-body text-lg text-brand-cream/80">{{ property.guests }} guests · {{ property.bedrooms }} bedrooms · {{ property.bathrooms }} bathrooms{% if market %} · {{ market.name }}, {{ market.state }}{% endif %}</p>
+    {% if property.aggregate_rating %}
+    <p class="mt-2 font-body text-brand-gold">★ {{ property.aggregate_rating.rating_value | round(1) }} <span class="text-brand-cream/60">from {{ property.aggregate_rating.review_count }} guest reviews</span></p>
+    {% endif %}
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8 font-body text-center">
+      <div class="bg-white/5 rounded-2xl border border-white/10 py-4 px-2">
+        <p class="text-2xl font-semibold text-brand-cream">{{ property.guests }}</p>
+        <p class="text-brand-cream/60 text-xs uppercase tracking-widest">Guests</p>
+      </div>
+      <div class="bg-white/5 rounded-2xl border border-white/10 py-4 px-2">
+        <p class="text-2xl font-semibold text-brand-cream">{{ property.bedrooms }}</p>
+        <p class="text-brand-cream/60 text-xs uppercase tracking-widest">Bedrooms</p>
+      </div>
+      <div class="bg-white/5 rounded-2xl border border-white/10 py-4 px-2">
+        <p class="text-2xl font-semibold text-brand-cream">{{ property.bathrooms }}</p>
+        <p class="text-brand-cream/60 text-xs uppercase tracking-widest">Bathrooms</p>
+      </div>
+      <div class="bg-white/5 rounded-2xl border border-white/10 py-4 px-2">
+        <p class="text-2xl font-semibold text-brand-cream">{{ market.name if market else property.market }}</p>
+        <p class="text-brand-cream/60 text-xs uppercase tracking-widest">{{ market.state if market else 'Market' }}</p>
+      </div>
+    </div>
   </div>
 </div>
 <div class="max-w-7xl mx-auto px-4 py-12">
@@ -31,8 +52,16 @@
       <p class="font-body text-lg text-brand-cream/80 leading-relaxed">{{ property.description }}</p>
       {% if property.amenities %}
       <h3 class="font-heading text-2xl font-bold text-brand-cream mt-10 mb-4">Amenities</h3>
-      <ul class="grid grid-cols-2 gap-2 font-body text-brand-cream/80">
-        {% for a in property.amenities %}<li>{{ a }}</li>{% endfor %}
+      <ul class="flex flex-wrap gap-2 font-body text-brand-cream/80">
+        {% for a in property.amenities %}<li class="border border-white/10 bg-white/5 rounded-full px-4 py-1.5">{{ a }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+      {% if property.id == 'aurora-vista' %}
+      <h3 class="font-heading text-2xl font-bold text-brand-cream mt-10 mb-4">Good to know</h3>
+      <ul class="space-y-2 font-body text-brand-cream/80">
+        <li>No AC. The home has ceiling and portable fans and crisp Puget Sound air.</li>
+        <li>Free on-premise parking and a Level 2 EV charger (Tesla NACS and J1772).</li>
+        <li>Sleeps {{ property.guests }} guests in {{ property.bedrooms }} bedrooms with {{ property.bathrooms }} bathrooms.</li>
       </ul>
       {% endif %}
       {% if property.reviews %}
@@ -51,8 +80,14 @@
     <aside>
       <div class="bg-white/5 rounded-2xl border border-white/10 p-6 sticky top-24">
         <h3 class="font-heading text-2xl text-brand-cream mb-4">Book direct</h3>
-        <p class="font-body text-brand-cream/70 mb-6">Check live availability and book direct with Springline Stays.</p>
+        <p class="font-body text-brand-cream/80 mb-2">{{ property.guests }} guests · {{ property.bedrooms }} bedrooms · {{ property.bathrooms }} bathrooms</p>
+        {% if property.id == 'aurora-vista' %}
+        <p class="font-body text-brand-cream/70 mb-6">Aurora Vista is hosted by Brijen and Disha. Its direct-booking page is not live yet, so the button below goes to our booking site home page for now.</p>
+        <a href="{{ property.booking_url_utm }}" class="block w-full text-center bg-brand-gold text-white font-body font-semibold py-3 rounded-md hover:bg-brand-gold/90">Visit Booking Site</a>
+        {% else %}
+        <p class="font-body text-brand-cream/70 mb-6">Check live availability and book direct with your hosts, Brijen and Disha. Book direct and skip the Airbnb service fee.</p>
         <a href="{{ property.booking_url_utm }}" class="block w-full text-center bg-brand-gold text-white font-body font-semibold py-3 rounded-md hover:bg-brand-gold/90">Check Availability</a>
+        {% endif %}
         {% if market %}<a href="/{{ market.id }}/" class="block text-center mt-4 font-body text-brand-gold hover:underline">More in {{ market.name }}</a>{% endif %}
       </div>
     </aside>

@@ -245,6 +245,8 @@ def collect_posts(properties):
         if not os.path.isdir(market_dir):
             continue
         market_id = os.path.basename(market_dir)
+        if market_id.startswith('_'):
+            continue
 
         for md_file in glob.glob(os.path.join(market_dir, '*.md')):
             meta, html_content = parse_markdown_file(md_file)
@@ -346,6 +348,8 @@ def collect_posts(properties):
                 'referenced_properties': referenced_props,
                 'thumbnail_url': webp_variant(hero_image) if hero_image else hero_image,
                 'tags': meta.get('tags', []),
+                'author': meta.get('author'),
+                'faqs': meta.get('faqs', []),
                 'market': market_id,
                 'is_topic': market_id == 'property-management',
                 'content': html_content,

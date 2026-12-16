@@ -1,0 +1,515 @@
+version: 1
+updated: '2026-12-16'
+brand: Spring Line Stays
+site: https://www.springlinestays.com
+markets:
+- id: colorado-springs
+  name: Colorado Springs
+  state: CO
+  hub_url: /colorado-springs/
+  property_ids:
+  - westmark
+  - clover
+  pillar:
+    id: colorado-springs/pillar
+    cluster: pillar
+    primary_keyword: colorado springs vacation rentals
+    secondary_keywords:
+    - colorado springs travel guide
+    - where to stay in colorado springs
+    search_intent: commercial
+    winner_url: /colorado-springs/
+    winner_slug: null
+    disposition: hub
+    status: live
+    property_ids:
+    - westmark
+    - clover
+    notes: Market hub. Links to all six cluster winners and both property pages (26 Westmark, 19 Clover; each sleeps 11).
+  clusters:
+  - id: colorado-springs/where-to-stay
+    cluster: where-to-stay
+    primary_keyword: where to stay in colorado springs
+    secondary_keywords:
+    - best neighborhoods in colorado springs
+    - colorado springs vacation rental near garden of the gods
+    search_intent: commercial
+    winner_url: /colorado-springs/blog/where-to-stay-in-colorado-springs-a-guide.html
+    winner_slug: where-to-stay-in-colorado-springs-a-guide
+    winner_title: 'Where to Stay in Colorado Springs: A Guide to the Best Neighborhoods'
+    disposition: keep
+    status: live
+    property_ids:
+    - westmark
+    - clover
+    notes: Winner of the 24-post duplicate cluster in the inventory. Other neighborhood guides are supporting/redirected;
+      do not add another where-to-stay post.
+  - id: colorado-springs/things-to-do
+    cluster: things-to-do
+    primary_keyword: things to do in colorado springs
+    secondary_keywords:
+    - colorado springs itinerary
+    - colorado springs with kids
+    search_intent: informational
+    winner_url: /colorado-springs/blog/the-perfect-5-day-colorado-springs-itinerary-icons.html
+    winner_slug: the-perfect-5-day-colorado-springs-itinerary-icons
+    winner_title: The Perfect 5-Day Colorado Springs Itinerary (Icons & Local Secrets)
+    disposition: keep
+    status: live
+    property_ids:
+    - westmark
+    - clover
+    notes: Itinerary-format winner. Seasonal refresh only; new things-to-do angles must dedup against this and the 7-day itinerary
+      keep.
+  - id: colorado-springs/dining
+    cluster: dining
+    primary_keyword: best restaurants in colorado springs
+    secondary_keywords:
+    - colorado springs breweries
+    - where to eat in old colorado city
+    search_intent: informational
+    winner_url: /colorado-springs/blog/the-ultimate-beer-drinkers-guide-to-colorado-springs.html
+    winner_slug: the-ultimate-beer-drinkers-guide-to-colorado-springs
+    winner_title: The Ultimate Beer Drinker's Guide to Colorado Springs Breweries
+    disposition: keep
+    status: live
+    property_ids:
+    - westmark
+    - clover
+    notes: 'Weakest live winner: breweries only, no true restaurant guide survived cleanup. Refresh this URL toward the primary
+      keyword (restaurants + breweries) instead of publishing a second dining post.'
+  - id: colorado-springs/outdoor
+    cluster: outdoor
+    primary_keyword: pikes peak itinerary
+    secondary_keywords:
+    - garden of the gods hiking
+    - family friendly hikes colorado springs
+    search_intent: informational
+    winner_url: /colorado-springs/blog/the-ultimate-3-day-pikes-peak-itinerary-a.html
+    winner_slug: the-ultimate-3-day-pikes-peak-itinerary-a
+    winner_title: 'The Ultimate 3-Day Pikes Peak Itinerary: A Colorado Springs Adventure Guide'
+    disposition: keep
+    status: live
+    property_ids:
+    - westmark
+    - clover
+    notes: Ground in real drive times from both homes; altitude/weather caveats required in fact-check.
+  - id: colorado-springs/events
+    cluster: events
+    primary_keyword: colorado springs events
+    secondary_keywords:
+    - colorado springs festivals
+    - things to do in colorado springs this weekend
+    search_intent: informational
+    winner_url: /colorado-springs/blog/colorado-springs-events-guide.html
+    winner_slug: colorado-springs-events-guide
+    winner_title: null
+    disposition: gap
+    status: gap
+    property_ids:
+    - westmark
+    - clover
+    notes: No keep/improve events post. Evergreen slug, year in title/H1, real dates verified each refresh, publish/update
+      60-90 days ahead of peak events.
+  - id: colorado-springs/property-type-direct-booking
+    cluster: property-type/direct-booking
+    primary_keyword: large group vacation rental colorado springs sleeps 11
+    secondary_keywords:
+    - colorado springs home with hot tub and game room
+    - book direct colorado springs vacation rental
+    search_intent: transactional
+    winner_url: /colorado-springs/blog/planning-a-group-trip-to-colorado-springs-your.html
+    winner_slug: planning-a-group-trip-to-colorado-springs-your
+    winner_title: Planning a Group Trip to Colorado Springs? Your 4-Day Itinerary is Here.
+    disposition: keep
+    status: live
+    property_ids:
+    - westmark
+    - clover
+    notes: 'Comparison angle Peak cannot copy: Westmark (views/hot tub/game room) vs Clover (mini-golf/sauna/hot tub, pet
+      friendly). Add verified direct-booking math here once fee check is recorded; no save-% before that.'
+- id: gainesville
+  name: Gainesville
+  state: FL
+  hub_url: /gainesville/
+  property_ids:
+  - '818_1'
+  - '818_2'
+  - '4403'
+  pillar:
+    id: gainesville/pillar
+    cluster: pillar
+    primary_keyword: gainesville fl vacation rentals near uf
+    secondary_keywords:
+    - gainesville travel guide
+    - where to stay near university of florida
+    search_intent: commercial
+    winner_url: /gainesville/
+    winner_slug: null
+    disposition: hub
+    status: live
+    property_ids:
+    - '818_1'
+    - '818_2'
+    - '4403'
+    notes: Market hub. Links to all six cluster winners and all three property pages (818-1, 818-2 walk-to-UF townhomes; 4403
+      sleeps 12 near UF/Shands).
+  clusters:
+  - id: gainesville/where-to-stay
+    cluster: where-to-stay
+    primary_keyword: where to stay in gainesville fl
+    secondary_keywords:
+    - best neighborhoods in gainesville
+    - hotels near university of florida vs vacation rental
+    search_intent: commercial
+    winner_url: /gainesville/blog/where-to-stay-in-gainesville-a-locals-guide-12.html
+    winner_slug: where-to-stay-in-gainesville-a-locals-guide-12
+    winner_title: 'Where to Stay in Gainesville: A Local''s Guide to the Best Neighborhoods'
+    disposition: keep
+    status: live
+    property_ids:
+    - '818_1'
+    - '818_2'
+    - '4403'
+    notes: Winner of the 15-post duplicate cluster; slug is ugly (-12) but it is the indexed winner, keep the URL. Do not
+      add another where-to-stay post.
+  - id: gainesville/things-to-do
+    cluster: things-to-do
+    primary_keyword: things to do in gainesville fl
+    secondary_keywords:
+    - gainesville beyond the gators
+    - gainesville arts and culture
+    search_intent: informational
+    winner_url: /gainesville/blog/gainesville-beyond-the-gators-an-insiders-guide-to.html
+    winner_slug: gainesville-beyond-the-gators-an-insiders-guide-to
+    winner_title: 'Gainesville Beyond the Gators: An Insider''s Guide to Arts, Culture & Local Flavor'
+    disposition: keep
+    status: live
+    property_ids:
+    - '818_1'
+    - '818_2'
+    - '4403'
+    notes: Non-football angle is the differentiator; game-day intent belongs to the events cluster, not here.
+  - id: gainesville/dining
+    cluster: dining
+    primary_keyword: best restaurants in gainesville fl
+    secondary_keywords:
+    - gainesville breweries
+    - where locals eat in gainesville
+    search_intent: informational
+    winner_url: /gainesville/blog/eat-like-a-local-in-gainesville-the-definitive.html
+    winner_slug: eat-like-a-local-in-gainesville-the-definitive
+    winner_title: 'Eat Like a Local in Gainesville: The Definitive Food & Drink Guide'
+    disposition: keep
+    status: live
+    property_ids:
+    - '818_1'
+    - '818_2'
+    - '4403'
+    notes: Designated winner, but cleanup kept many dining posts in this market (cannibalization risk). No new dining post;
+      future work is consolidation into this URL, decided from Search Console data.
+  - id: gainesville/outdoor
+    cluster: outdoor
+    primary_keyword: gainesville springs and state parks
+    secondary_keywords:
+    - devil's millhopper
+    - paynes prairie
+    - ichetucknee springs day trip
+    search_intent: informational
+    winner_url: /gainesville/blog/gainesville-off-the-beaten-path-a-locals-guide.html
+    winner_slug: gainesville-off-the-beaten-path-a-locals-guide
+    winner_title: 'Gainesville Off the Beaten Path: A Local''s Guide to Secret Spots & Eats'
+    disposition: keep
+    status: live
+    property_ids:
+    - '818_1'
+    - '818_2'
+    - '4403'
+    notes: Weak outdoor fit (secret spots/eats). Refresh this URL toward springs/state-parks intent with verified drive times
+      from each home; do not publish a second outdoor post until dedup + Search Console say otherwise.
+  - id: gainesville/events
+    cluster: events
+    primary_keyword: uf game day weekend gainesville
+    secondary_keywords:
+    - gainesville events
+    - where to stay for uf graduation
+    - ben hill griffin stadium parking
+    search_intent: commercial
+    winner_url: /gainesville/blog/uf-game-day-weekend-gainesville-guide.html
+    winner_slug: uf-game-day-weekend-gainesville-guide
+    winner_title: null
+    disposition: gap
+    status: gap
+    property_ids:
+    - '818_1'
+    - '818_2'
+    - '4403'
+    notes: 'Highest-value Gainesville gap: game day + graduation are the booking drivers and no keep/improve post owns them.
+      Real schedule dates verified per season; walk-to-stadium claim only for 818-1/818-2.'
+  - id: gainesville/property-type-direct-booking
+    cluster: property-type/direct-booking
+    primary_keyword: vacation rental near uf which home to book
+    secondary_keywords:
+    - walk to uf stadium townhome
+    - pet friendly gainesville vacation rental
+    - gainesville home sleeps 12 near shands
+    - book direct gainesville vacation rental
+    search_intent: transactional
+    winner_url: /gainesville/blog/gainesville-vacation-rentals-near-uf-which-home-to-book.html
+    winner_slug: gainesville-vacation-rentals-near-uf-which-home-to-book
+    winner_title: null
+    disposition: gap
+    status: gap
+    property_ids:
+    - '818_1'
+    - '818_2'
+    - '4403'
+    notes: 'Three-home comparison Peak cannot copy: 818-1 (walk to stadium, sleeps 6), 818-2 (pet friendly, sleeps 6), 4403
+      (sleeps 12, BBQ, near Shands). Verified direct-booking math only after fee check.'
+- id: panama-city-beach
+  name: Panama City Beach
+  state: FL
+  hub_url: /panama-city-beach/
+  property_ids:
+  - pcb
+  pillar:
+    id: panama-city-beach/pillar
+    cluster: pillar
+    primary_keyword: panama city beach beachfront condo rental
+    secondary_keywords:
+    - panama city beach travel guide
+    - where to stay in panama city beach
+    search_intent: commercial
+    winner_url: /panama-city-beach/
+    winner_slug: null
+    disposition: hub
+    status: live
+    property_ids:
+    - pcb
+    notes: Market hub. Links to all six cluster winners and the Beachfront Condo property page (/properties/shruti-2109/,
+      sleeps 6).
+  clusters:
+  - id: panama-city-beach/where-to-stay
+    cluster: where-to-stay
+    primary_keyword: where to stay in panama city beach
+    secondary_keywords:
+    - panama city beach east end vs west end
+    - best area to stay in panama city beach
+    search_intent: commercial
+    winner_url: /panama-city-beach/blog/where-to-stay-in-panama-city-beach-a.html
+    winner_slug: where-to-stay-in-panama-city-beach-a
+    winner_title: 'Where to Stay in Panama City Beach: A Local''s Guide to the Best Areas'
+    disposition: improve
+    status: live
+    property_ids:
+    - pcb
+    notes: Exact-intent winner but improve-grade (68.9). Answer-first rewrite first; east-vs-west improve posts fold into
+      this URL, not new posts.
+  - id: panama-city-beach/things-to-do
+    cluster: things-to-do
+    primary_keyword: things to do in panama city beach
+    secondary_keywords:
+    - panama city beach 3 day itinerary
+    - pier park guide
+    search_intent: informational
+    winner_url: /panama-city-beach/blog/the-perfect-3-day-panama-city-beach-itinerary.html
+    winner_slug: the-perfect-3-day-panama-city-beach-itinerary
+    winner_title: 'The Perfect 3-Day Panama City Beach Itinerary: Beyond the Tourist Traps'
+    disposition: improve
+    status: live
+    property_ids:
+    - pcb
+    notes: Winner of its duplicate cluster. Rewrite answer-first before any sibling itinerary.
+  - id: panama-city-beach/dining
+    cluster: dining
+    primary_keyword: best restaurants in panama city beach
+    secondary_keywords:
+    - where locals eat panama city beach
+    - panama city beach seafood restaurants
+    search_intent: informational
+    winner_url: /panama-city-beach/blog/panama-city-beach-restaurants-where-locals-eat.html
+    winner_slug: panama-city-beach-restaurants-where-locals-eat
+    winner_title: null
+    disposition: gap
+    status: gap
+    property_ids:
+    - pcb
+    notes: No dining post survived cleanup in this market. Verify every restaurant is open, with address/drive time from the
+      condo, in the fact-check file.
+  - id: panama-city-beach/outdoor
+    cluster: outdoor
+    primary_keyword: panama city beach outdoor activities
+    secondary_keywords:
+    - st andrews state park
+    - shell island
+    - panama city beach paddling
+    search_intent: informational
+    winner_url: /panama-city-beach/blog/the-outdoor-adventure-guide-to-panama-city-beach-1.html
+    winner_slug: the-outdoor-adventure-guide-to-panama-city-beach-1
+    winner_title: 'The Outdoor Adventure Guide to Panama City Beach: Trails, Springs, & Paddling'
+    disposition: keep
+    status: live
+    property_ids:
+    - pcb
+    notes: Strongest PCB keep (85.0). Seasonal refresh; several near-duplicate outdoor keeps exist, consolidation is a Search
+      Console decision, no new outdoor post.
+  - id: panama-city-beach/events
+    cluster: events
+    primary_keyword: panama city beach events
+    secondary_keywords:
+    - panama city beach festivals
+    - spring break panama city beach dates
+    search_intent: informational
+    winner_url: /panama-city-beach/blog/panama-city-beach-events-guide.html
+    winner_slug: panama-city-beach-events-guide
+    winner_title: null
+    disposition: gap
+    status: gap
+    property_ids:
+    - pcb
+    notes: Evergreen slug, year in title/H1, real dates verified each refresh, publish/update 60-90 days ahead.
+  - id: panama-city-beach/property-type-direct-booking
+    cluster: property-type/direct-booking
+    primary_keyword: beachfront condo panama city beach sleeps 6
+    secondary_keywords:
+    - panama city beach condo for couples
+    - book direct panama city beach condo
+    search_intent: transactional
+    winner_url: /panama-city-beach/blog/panama-city-beach-for-couples-a-romantic-getaway.html
+    winner_slug: panama-city-beach-for-couples-a-romantic-getaway
+    winner_title: 'Panama City Beach for Couples: A Romantic Getaway Guide'
+    disposition: improve
+    status: live
+    property_ids:
+    - pcb
+    notes: Property-type winner (1BR/2BA beachfront, sleeps 6). Rewrite grounded in the real condo; add verified direct-booking
+      math only after fee check.
+- id: whidbey-island
+  name: Whidbey Island
+  state: WA
+  hub_url: /whidbey-island/
+  property_ids:
+  - aurora-vista
+  pillar:
+    id: whidbey-island/pillar
+    cluster: pillar
+    primary_keyword: whidbey island vacation rental
+    secondary_keywords:
+    - whidbey island travel guide
+    - where to stay on whidbey island
+    search_intent: commercial
+    winner_url: /whidbey-island/
+    winner_slug: null
+    disposition: hub
+    status: live
+    property_ids:
+    - aurora-vista
+    notes: Market hub exists; content/whidbey-island/ is empty. Biggest upside market (teardown). Hub must link to each cluster
+      post as it publishes.
+  clusters:
+  - id: whidbey-island/where-to-stay
+    cluster: where-to-stay
+    primary_keyword: where to stay on whidbey island
+    secondary_keywords:
+    - oak harbor vs coupeville vs langley
+    - whidbey island vacation rental ocean view
+    search_intent: commercial
+    winner_url: /whidbey-island/blog/where-to-stay-on-whidbey-island.html
+    winner_slug: where-to-stay-on-whidbey-island
+    winner_title: null
+    disposition: keep
+    status: live
+    property_ids:
+    - aurora-vista
+    notes: Seed post 1. Aurora Vista is in Oak Harbor (sleeps 10, 5BR); be explicit about north-vs-south island drive times.
+  - id: whidbey-island/things-to-do
+    cluster: things-to-do
+    primary_keyword: things to do on whidbey island
+    secondary_keywords:
+    - whidbey island itinerary
+    - whidbey island with kids
+    search_intent: informational
+    winner_url: /whidbey-island/blog/things-to-do-on-whidbey-island.html
+    winner_slug: things-to-do-on-whidbey-island
+    winner_title: null
+    disposition: keep
+    status: live
+    property_ids:
+    - aurora-vista
+    notes: Seed post 2. Ferry logistics and drive times from Oak Harbor verified in fact-check.
+  - id: whidbey-island/dining
+    cluster: dining
+    primary_keyword: best restaurants on whidbey island
+    secondary_keywords:
+    - where to eat in coupeville
+    - langley wa restaurants
+    - oak harbor restaurants
+    search_intent: informational
+    winner_url: /whidbey-island/blog/whidbey-island-restaurants-where-to-eat.html
+    winner_slug: whidbey-island-restaurants-where-to-eat
+    winner_title: null
+    disposition: planned
+    status: planned
+    property_ids:
+    - aurora-vista
+    notes: Seed post 3. Verify open status/hours per restaurant; seasonal closures are common.
+  - id: whidbey-island/outdoor
+    cluster: outdoor
+    primary_keyword: deception pass and whidbey island outdoor guide
+    secondary_keywords:
+    - ebey's landing hike
+    - fort casey
+    - whale watching whidbey island
+    search_intent: informational
+    winner_url: /whidbey-island/blog/deception-pass-guide.html
+    winner_slug: deception-pass-guide
+    winner_title: null
+    disposition: keep
+    status: live
+    property_ids:
+    - aurora-vista
+    notes: Seed post 4. Pass/parking requirements (Discover Pass) and tide timing verified in fact-check.
+  - id: whidbey-island/events
+    cluster: events
+    primary_keyword: whidbey island events
+    secondary_keywords:
+    - whidbey island festivals
+    - oak harbor events
+    search_intent: informational
+    winner_url: /whidbey-island/blog/whidbey-island-events-guide.html
+    winner_slug: whidbey-island-events-guide
+    winner_title: null
+    disposition: planned
+    status: planned
+    property_ids:
+    - aurora-vista
+    notes: Seed post 5. Evergreen slug, year in title/H1, real dates verified each refresh.
+  - id: whidbey-island/property-type-direct-booking
+    cluster: property-type/direct-booking
+    primary_keyword: whidbey island vacation rental with hot tub sleeps 10
+    secondary_keywords:
+    - aurora vista whidbey island
+    - book direct whidbey island vacation rental
+    - whidbey island home with ev charger
+    search_intent: transactional
+    winner_url: /whidbey-island/blog/whidbey-island-hot-tub-ev-charger-group-stay.html
+    winner_slug: whidbey-island-hot-tub-ev-charger-group-stay
+    winner_title: null
+    disposition: keep
+    status: live
+    property_ids:
+    - aurora-vista
+    notes: 'Seed post 6. Caveats build trust: no AC (fans), EV charger Level 2. BLOCKER for CTA quality: properties.yaml booking_url
+      is still the booking root (direct listing not live on book.springlinestays.com as of 2026-12-16); publish only once
+      the property booking URL exists, and no save-% until fee check is recorded.'
+  - id: whidbey-island/day-trip
+    cluster: day-trip
+    primary_keyword: coupeville and langley day trip
+    search_intent: informational
+    winner_url: /whidbey-island/blog/coupeville-and-langley-day-trip.html
+    winner_slug: coupeville-and-langley-day-trip
+    disposition: keep
+    status: live
+    property_ids:
+    - aurora-vista
+    notes: Seed cluster Dec 16 2026.

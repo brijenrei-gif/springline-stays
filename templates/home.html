@@ -102,6 +102,60 @@
       }{% if not loop.last %},{% endif %}
       {% endfor %}
     ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Where are Springline Stays homes located?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We host 7 homes across 4 markets: 2 in Colorado Springs, Colorado, 3 in Gainesville, Florida, 1 in Panama City Beach, Florida, and 1 on Whidbey Island, Washington."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why book direct instead of booking through Airbnb?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "When you book direct on our booking site, you skip the Airbnb service fee. Pick a home, check live availability, and book direct with Springline Stays."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many guests do the homes sleep?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Our homes sleep 6 to 12 guests, depending on the home. Each property page lists its guest count, bedrooms, and bathrooms before you book."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Aurora Vista on Whidbey Island bookable direct yet?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not yet. Aurora Vista is our Whidbey Island home, and its direct-booking page is not live yet. The other homes link to live availability on our booking site."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Aurora Vista have EV charging?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Aurora Vista has free on-premise parking and a Level 2 EV charger with Tesla NACS and J1772 connectors."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Aurora Vista have air conditioning?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Aurora Vista has no AC. The home has ceiling and portable fans and crisp Puget Sound air."
+        }
+      }
+    ]
   }
 ]
 </script>
@@ -122,7 +176,7 @@
       Your Perfect Stay Awaits
     </h1>
     <p class="font-body text-lg md:text-xl text-brand-cream/90 mb-10 max-w-2xl font-light drop-shadow">
-      Discover handpicked luxury rentals for your next getaway.
+      7 homes across 4 markets, hosted by Brijen and Disha. Book direct and skip the Airbnb service fee.
     </p>
     
 
@@ -133,6 +187,27 @@
       <a href="/blog" class="font-body bg-transparent border border-brand-cream text-brand-cream px-8 py-3 rounded hover:bg-brand-cream hover:text-brand-charcoal transition-colors duration-300 font-medium">
         Read Our Blog
       </a>
+    </div>
+  </div>
+</section>
+
+<!-- Three Promises -->
+<section id="promises" class="bg-brand-charcoal py-16 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div class="bg-black p-8 rounded-lg">
+      <p class="font-body text-brand-light-gold text-sm uppercase tracking-widest font-semibold mb-3">Book direct</p>
+      <h2 class="font-heading text-2xl text-brand-cream mb-3">Skip the Airbnb service fee</h2>
+      <p class="font-body text-brand-cream/70">Book direct on our booking site and skip the Airbnb service fee. Same home, booked with the hosts.</p>
+    </div>
+    <div class="bg-black p-8 rounded-lg">
+      <p class="font-body text-brand-light-gold text-sm uppercase tracking-widest font-semibold mb-3">Know before you book</p>
+      <h2 class="font-heading text-2xl text-brand-cream mb-3">Real details, caveats included</h2>
+      <p class="font-body text-brand-cream/70">Every home lists its guests, bedrooms, bathrooms, and amenities up front. If a home has a caveat, like no AC at Aurora Vista, we say so plainly.</p>
+    </div>
+    <div class="bg-black p-8 rounded-lg">
+      <p class="font-body text-brand-light-gold text-sm uppercase tracking-widest font-semibold mb-3">Hosted, not anonymous</p>
+      <h2 class="font-heading text-2xl text-brand-cream mb-3">A small collection, run by its hosts</h2>
+      <p class="font-body text-brand-cream/70">Brijen and Disha host 7 homes across 4 markets. A small collection means each home is listed as itself, not as a unit in a catalogue.</p>
     </div>
   </div>
 </section>
@@ -155,6 +230,8 @@
         <div class="absolute bottom-0 left-0 p-8 w-full">
           <p class="font-body text-brand-light-gold text-sm uppercase tracking-widest font-semibold mb-2">{{ market.state }}</p>
           <h3 class="font-heading text-3xl text-brand-cream mb-2">{{ market.name }}</h3>
+          {% set market_home_count = properties | selectattr('market', 'equalto', market.id) | list | length %}
+          <p class="font-body text-brand-cream/80 text-sm mb-2">{{ market_home_count }} {% if market_home_count == 1 %}home{% else %}homes{% endif %}</p>
           <p class="font-body text-brand-cream/80 text-sm mb-4 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">{{ market.tagline }}</p>
           <span class="inline-flex items-center font-body text-brand-gold text-sm font-medium">Explore &rarr;</span>
         </div>
@@ -180,24 +257,44 @@
     <!-- Properties Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
       {% for property in properties %}
+      {% set card_market = markets | selectattr('id', 'equalto', property.market) | first %}
       <div class="flex flex-col group">
         <div class="relative aspect-[3/2] overflow-hidden rounded-xl">
           <img src="{{ property.image_url | default('/static/images/property-' ~ property.id ~ '.jpg') }}" alt="{{ property.headline }} - {{ property.name }}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.src='/static/images/hero.jpg'" loading="lazy" />
           <div class="absolute top-4 right-4 bg-brand-charcoal/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold text-brand-cream font-body">
-            {{ property.market }}
+            {{ card_market.name if card_market else property.market }}{% if card_market %}, {{ card_market.state }}{% endif %}
           </div>
         </div>
         <div class="pt-4 flex flex-col flex-grow">
           <p class="font-body text-brand-sage text-xs uppercase tracking-wider mb-1">{{ property.name }}</p>
           <h3 class="font-heading text-xl text-brand-cream mb-2">{{ property.headline }}</h3>
-          
-          <div class="font-body text-sm text-brand-cream/70 mb-4">
-            {{ property.guests }} guests · {{ property.bedrooms }} beds · {{ property.bathrooms }} baths
+          {% if property.aggregate_rating %}
+          <p class="font-body text-sm text-brand-gold mb-2">★ {{ property.aggregate_rating.rating_value | round(1) }} <span class="text-brand-cream/60">({{ property.aggregate_rating.review_count }} reviews)</span></p>
+          {% endif %}
+          <div class="grid grid-cols-3 gap-2 text-center font-body mb-4">
+            <div class="bg-black rounded-lg py-2 px-1">
+              <p class="text-brand-cream font-semibold">{{ property.guests }}</p>
+              <p class="text-brand-cream/60 text-xs uppercase tracking-wider">Guests</p>
+            </div>
+            <div class="bg-black rounded-lg py-2 px-1">
+              <p class="text-brand-cream font-semibold">{{ property.bedrooms }}</p>
+              <p class="text-brand-cream/60 text-xs uppercase tracking-wider">Bedrooms</p>
+            </div>
+            <div class="bg-black rounded-lg py-2 px-1">
+              <p class="text-brand-cream font-semibold">{{ property.bathrooms }}</p>
+              <p class="text-brand-cream/60 text-xs uppercase tracking-wider">Baths</p>
+            </div>
           </div>
-          
+          {% if property.amenities %}
+          <ul class="flex flex-wrap gap-2 mb-4 font-body text-xs text-brand-cream/80">
+            {% for amenity in property.amenities[:3] %}
+            <li class="border border-brand-cream/20 rounded-full px-3 py-1">{{ amenity }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
           <div class="mt-auto">
             <a href="{{ property.page_url }}" class="block w-full text-center font-body bg-brand-cream text-brand-charcoal py-2.5 rounded hover:bg-brand-light-gold transition-colors duration-300 font-medium">
-              Book Now
+              View Home &amp; Book Direct
             </a>
           </div>
         </div>
@@ -210,6 +307,23 @@
         View All Properties <span class="ml-2">&rarr;</span>
       </a>
     </div>
+  </div>
+</section>
+
+<!-- Host Story -->
+<section id="hosts" class="bg-brand-charcoal py-24 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-3xl mx-auto text-center">
+    <p class="font-body text-brand-light-gold text-sm uppercase tracking-widest font-semibold mb-4">Meet your hosts</p>
+    <h2 class="font-heading text-4xl md:text-5xl text-brand-cream tracking-tight mb-6">Hosted by Brijen and Disha</h2>
+    <p class="font-body text-brand-cream/80 text-lg mb-4">
+      We are Brijen and Disha, the hosts of Springline Stays: 7 homes across 4 markets, in Colorado Springs, Gainesville, Panama City Beach, and on Whidbey Island.
+    </p>
+    <p class="font-body text-brand-cream/70 text-lg mb-8">
+      Each home is listed with its real guest count, bedrooms, bathrooms, and amenities, caveats included, so you know what you are booking before you book it. Book direct with us and skip the Airbnb service fee.
+    </p>
+    <a href="#properties" class="font-body inline-block bg-brand-gold text-brand-charcoal px-8 py-3 rounded hover:bg-brand-light-gold transition-colors duration-300 font-medium">
+      See Our 7 Homes
+    </a>
   </div>
 </section>
 
@@ -277,14 +391,67 @@
 
 
 
-<!-- CTA Banner -->
-<section class="bg-brand-gold py-20 px-4 sm:px-6 text-center">
-  <div class="max-w-3xl mx-auto flex flex-col items-center">
-    <h2 class="font-heading text-4xl md:text-5xl text-brand-charcoal mb-4">Book Direct & Save</h2>
-    <p class="font-body text-xl text-brand-charcoal/80 mb-8">Skip the platform fees. Book directly with us for the best rates and personalized service.</p>
+<!-- Direct Booking -->
+<section id="book-direct" class="bg-brand-gold py-20 px-4 sm:px-6 text-center">
+  <div class="max-w-5xl mx-auto flex flex-col items-center">
+    <h2 class="font-heading text-4xl md:text-5xl text-brand-charcoal mb-4">Book Direct, Skip the Airbnb Service Fee</h2>
+    <p class="font-body text-xl text-brand-charcoal/80 mb-10 max-w-3xl">Found us on Airbnb? Book the same home direct with Brijen and Disha and skip the Airbnb service fee.</p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-left mb-10 w-full">
+      <div>
+        <p class="font-body text-sm uppercase tracking-widest font-semibold text-brand-charcoal/60 mb-2">Step 1</p>
+        <h3 class="font-heading text-2xl text-brand-charcoal mb-2">Pick your home</h3>
+        <p class="font-body text-brand-charcoal/80">Choose from 7 homes across Colorado Springs, Gainesville, Panama City Beach, and Whidbey Island.</p>
+      </div>
+      <div>
+        <p class="font-body text-sm uppercase tracking-widest font-semibold text-brand-charcoal/60 mb-2">Step 2</p>
+        <h3 class="font-heading text-2xl text-brand-charcoal mb-2">Check live availability</h3>
+        <p class="font-body text-brand-charcoal/80">Each home links to live availability on our booking site, book.springlinestays.com.</p>
+      </div>
+      <div>
+        <p class="font-body text-sm uppercase tracking-widest font-semibold text-brand-charcoal/60 mb-2">Step 3</p>
+        <h3 class="font-heading text-2xl text-brand-charcoal mb-2">Book with the hosts</h3>
+        <p class="font-body text-brand-charcoal/80">Book direct and skip the Airbnb service fee. Aurora Vista on Whidbey Island is the one exception for now: its direct-booking page is not live yet.</p>
+      </div>
+    </div>
     <a href="#properties" class="font-body bg-white text-brand-charcoal px-8 py-3 rounded font-medium hover:bg-brand-charcoal hover:text-white transition-colors duration-300 shadow-sm">
-      View All Properties
+      View All 7 Homes
     </a>
+  </div>
+</section>
+
+<!-- Homepage FAQ -->
+<section id="faq" class="bg-brand-charcoal py-24 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-12">
+      <h2 class="font-heading text-4xl md:text-5xl text-brand-cream tracking-tight">Frequently Asked Questions</h2>
+      <p class="mt-4 font-body text-brand-cream/70 text-lg">The basics on our homes and booking direct.</p>
+    </div>
+    <div class="space-y-4">
+      <details class="bg-black rounded-lg p-6">
+        <summary class="font-heading text-xl text-brand-cream cursor-pointer">Where are Springline Stays homes located?</summary>
+        <p class="font-body text-brand-cream/80 mt-3">We host 7 homes across 4 markets: 2 in Colorado Springs, Colorado, 3 in Gainesville, Florida, 1 in Panama City Beach, Florida, and 1 on Whidbey Island, Washington.</p>
+      </details>
+      <details class="bg-black rounded-lg p-6">
+        <summary class="font-heading text-xl text-brand-cream cursor-pointer">Why book direct instead of booking through Airbnb?</summary>
+        <p class="font-body text-brand-cream/80 mt-3">When you book direct on our booking site, you skip the Airbnb service fee. Pick a home, check live availability, and book direct with Springline Stays.</p>
+      </details>
+      <details class="bg-black rounded-lg p-6">
+        <summary class="font-heading text-xl text-brand-cream cursor-pointer">How many guests do the homes sleep?</summary>
+        <p class="font-body text-brand-cream/80 mt-3">Our homes sleep 6 to 12 guests, depending on the home. Each property page lists its guest count, bedrooms, and bathrooms before you book.</p>
+      </details>
+      <details class="bg-black rounded-lg p-6">
+        <summary class="font-heading text-xl text-brand-cream cursor-pointer">Is Aurora Vista on Whidbey Island bookable direct yet?</summary>
+        <p class="font-body text-brand-cream/80 mt-3">Not yet. Aurora Vista is our Whidbey Island home, and its direct-booking page is not live yet. The other homes link to live availability on our booking site.</p>
+      </details>
+      <details class="bg-black rounded-lg p-6">
+        <summary class="font-heading text-xl text-brand-cream cursor-pointer">Does Aurora Vista have EV charging?</summary>
+        <p class="font-body text-brand-cream/80 mt-3">Yes. Aurora Vista has free on-premise parking and a Level 2 EV charger with Tesla NACS and J1772 connectors.</p>
+      </details>
+      <details class="bg-black rounded-lg p-6">
+        <summary class="font-heading text-xl text-brand-cream cursor-pointer">Does Aurora Vista have air conditioning?</summary>
+        <p class="font-body text-brand-cream/80 mt-3">No. Aurora Vista has no AC. The home has ceiling and portable fans and crisp Puget Sound air.</p>
+      </details>
+    </div>
   </div>
 </section>
 

@@ -1,0 +1,72 @@
+# Spring Line Stays — content pipeline v2 config (Phase 2, workstream A)
+# Consumed by tools/content_pipeline.py. Brief-first from config/intent-map.yaml;
+# drafts land in content/_drafts/ and never publish without an explicit
+# --approved-by on the publish step. Cadence replaces the stopped daily
+# generation: quality-gated, approval-gated, capped.
+
+version: 1
+updated: "2026-12-16"
+
+paths:
+  intent_map: "config/intent-map.yaml"
+  properties: "config/properties.yaml"
+  content_dir: "content"
+  drafts_dir: "content/_drafts"
+  # Runtime state (briefs, checks, approvals, publishes). Created by the tool
+  # on first write; cadence is enforced from the publish records in it.
+  state_file: "tools/content_pipeline_state.json"
+
+cadence:
+  # Publish window per calendar month. Publishing beyond max_per_month is
+  # blocked; status warns while the month is below min_per_month.
+  min_per_month: 8
+  max_per_month: 12
+
+dedup:
+  # Similarity = mean(token-Jaccard, ordered difflib ratio) over normalized
+  # title/slug/keyword text, against ALL content/**/*.md titles+slugs and
+  # every intent-map entry (the draft's own claimed intent is excluded).
+  # Posts redirected/removed in cleanup.yaml and the pillar hub entries are
+  # compared too but only warn: they are not indexable competitors.
+  block_threshold: 0.72
+  warn_threshold: 0.55
+
+quality_gates:
+  meta_description:
+    min_chars: 120
+    max_chars: 160
+  internal_links:
+    min_distinct: 3
+    require_property_page: true   # /properties/<slug>/ for a tied property
+    require_market_hub: true      # /<market>/
+  cta:
+    booking_domain: "book.springlinestays.com"
+    require_utm_params: ["utm_source", "utm_medium", "utm_campaign"]
+    utm_campaign_must_equal_slug: true
+  faq:
+    min_questions: 3
+  author:
+    required: true
+  updated:
+    required: true
+    max_age_days: 365
+  hero_image:
+    required: true
+    # Local /static/... files only, so existence and size are verifiable
+    # offline. Existing heroes: median ~154 KB, p90 ~247 KB, max ~504 KB.
+    max_bytes: 524288             # 512 KiB
+    allow_remote: false
+  fact_check:
+    # Sibling file <slug>.factcheck.md next to the draft: every checklist
+    # item checked, none unchecked, checked_by filled in (not TODO).
+    required: true
+    min_checked_items: 5
+    min_source_urls: 2
+  body:
+    # TODO/TBD placeholders left in a draft block publication.
+    forbid_placeholders: ["TODO", "TBD", "Lorem ipsum"]
+
+approval:
+  # publish refuses to run without --approved-by <name>; the approver, date,
+  # slug, intent and gate results are recorded in the state file.
+  required: true

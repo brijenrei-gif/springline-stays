@@ -56,6 +56,11 @@
   }]
 }
 </script>
+{% if post.faqs %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for f in post.faqs %}{"@type":"Question","name":{{ f.question | tojson }},"acceptedAnswer":{"@type":"Answer","text":{{ f.answer | tojson }}}}{% if not loop.last %},{% endif %}{% endfor %}]}
+</script>
+{% endif %}
 {% endblock %}
 
 {% block content %}
