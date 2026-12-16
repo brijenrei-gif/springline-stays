@@ -85,7 +85,7 @@ Keep your voice down and your eyes peeled. This park is a major stop on the Grea
 
 No list of PCB's natural wonders would be complete without Shell Island. This undeveloped, 7-mile-long barrier island is the definition of pristine. Think towering sand dunes, a secluded inland lake, and a coastline littered with incredible shells. It's a place to truly disconnect.
 
-While we have a complete [Shell Island Guide](/blog/shell-island-guide-how-to-visit-panama-city-beachs-best-kept-secret/), here’s the adventurer's take on it.
+While we have a complete [Shell Island Guide](/panama-city-beach/blog/shell-island-guide-how-to-visit-panama-city.html), here’s the adventurer's take on it.
 
 ### How to Get There: The Adventurous Route
 
