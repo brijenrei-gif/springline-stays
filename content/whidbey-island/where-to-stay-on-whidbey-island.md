@@ -3,7 +3,7 @@ title: "Where to Stay on Whidbey Island: Oak Harbor, Coupeville, Langley, or Dec
 date: 2026-12-16
 updated: 2026-12-16
 description: "Where to stay on Whidbey Island by trip type: Oak Harbor for Deception Pass and groups, Coupeville for history, Langley for arts. With a sleeps-10 base."
-hero_image: "https://assets.hospitable.com/property_images/2288331/p4JWPJVZHiMnP5h68sCIH3fxmmLDppvHptVwkLqZ.jpg"
+hero_image: "https://assets.hospitable.com/property_images/2288331/VuzEmzFRr9qFX55KA0OVodBqSs5APhNXwiI3DDGt.jpg"
 author:
   name: "Brijen and Disha, Spring Line Stays"
   bio: "Brijen and Disha host Aurora Vista in Oak Harbor and Spring Line Stays homes in Colorado Springs, Gainesville, and Panama City Beach."

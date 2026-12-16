@@ -608,6 +608,25 @@ def build():
     print(f"  Cleanup batch 1: {len(cleanup)} merged/removed urls -> redirect stubs")
     all_posts = [p for p in all_posts if p['url'] not in cleanup and p['url'] + '.html' not in cleanup]
     print(f"  Indexable posts after cleanup: {len(all_posts)}")
+    # Hero gate: every indexable post needs a unique hero image.
+    # Duplicate heroes made the blog index show the same photo five times
+    # (Whidbey seed, Dec 16 2026). Block the build instead of shipping it.
+    hero_seen = {}
+    hero_errors = []
+    for p in all_posts:
+        hero = (p.get('hero_image') or '').strip()
+        if not hero:
+            hero_errors.append(f"missing hero: {p['url']}")
+        elif hero in hero_seen:
+            hero_errors.append(f"duplicate hero {hero}: {hero_seen[hero]} and {p['url']}")
+        else:
+            hero_seen[hero] = p['url']
+    if hero_errors:
+        print("  Hero gate FAILED:")
+        for e in hero_errors:
+            print(f"    {e}")
+        raise SystemExit(1)
+    print(f"  Hero gate: {len(hero_seen)} unique heroes, 0 duplicates, 0 missing")
     # Verify assets and links (quarantine bad posts, never block deploy)
     quarantined = verify_assets_and_links(all_posts, markets, properties, cleanup)
     if quarantined:

@@ -3,7 +3,7 @@ title: "Coupeville and Langley Day Trip: Penn Cove Mussels, Ebey's Landing, and 
 date: 2026-12-16
 updated: 2026-12-16
 description: "One good day trip from Oak Harbor: Coupeville's Penn Cove waterfront, Ebey's Landing bluffs, Fort Casey, then Langley's galleries on Saratoga Passage."
-hero_image: "https://assets.hospitable.com/property_images/2288331/p4JWPJVZHiMnP5h68sCIH3fxmmLDppvHptVwkLqZ.jpg"
+hero_image: "https://assets.hospitable.com/property_images/2288331/hPipmB7BHZcPk6YqgLQoogleORBE2PPg5K6c7QwQ.jpg"
 author:
   name: "Brijen and Disha, Spring Line Stays"
   bio: "Brijen and Disha host Aurora Vista in Oak Harbor and Spring Line Stays homes in Colorado Springs, Gainesville, and Panama City Beach."

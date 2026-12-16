@@ -3,7 +3,7 @@ title: "Whidbey Island Hot Tub and EV Charger Group Stay: Sleeps 10 in Oak Harbo
 date: 2026-12-16
 updated: 2026-12-16
 description: "A Whidbey Island group stay that solves the real problems: 5 bedrooms, 3 bathrooms, hot tub, game room, and EV charging in Oak Harbor. No AC, stated plainly."
-hero_image: "https://assets.hospitable.com/property_images/2288331/p4JWPJVZHiMnP5h68sCIH3fxmmLDppvHptVwkLqZ.jpg"
+hero_image: "https://assets.hospitable.com/property_images/2288331/IAKb3aH67oRBBLIl9xHGypIWgQVryO1BXno1WXS8.jpg"
 author:
   name: "Brijen and Disha, Spring Line Stays"
   bio: "Brijen and Disha host Aurora Vista in Oak Harbor and Spring Line Stays homes in Colorado Springs, Gainesville, and Panama City Beach."

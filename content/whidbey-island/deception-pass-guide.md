@@ -3,7 +3,7 @@ title: "Deception Pass Guide: Bridge, Best Trails, Tidepools, and Parking Withou
 date: 2026-12-16
 updated: 2026-12-16
 description: "A practical Deception Pass guide: walk the 1935 bridge, pick Goose Rock or Lighthouse Point, time Rosario tidepools, sort the Discover Pass, stay nearby."
-hero_image: "https://assets.hospitable.com/property_images/2288331/p4JWPJVZHiMnP5h68sCIH3fxmmLDppvHptVwkLqZ.jpg"
+hero_image: "https://assets.hospitable.com/property_images/2288331/gHMzl9IVv3JOFpvuK5iaOs8hAw66l3XMAV2zoqdP.jpg"
 author:
   name: "Brijen and Disha, Spring Line Stays"
   bio: "Brijen and Disha host Aurora Vista in Oak Harbor and Spring Line Stays homes in Colorado Springs, Gainesville, and Panama City Beach."

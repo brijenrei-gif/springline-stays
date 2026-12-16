@@ -3,7 +3,7 @@ title: "Things to Do on Whidbey Island: A North-to-South Guide That Does Not Bac
 date: 2026-12-16
 updated: 2026-12-16
 description: "The best things to do on Whidbey Island, sequenced north to south: Deception Pass, Oak Harbor, Coupeville, Ebey's Landing, Fort Casey, and Langley."
-hero_image: "https://assets.hospitable.com/property_images/2288331/p4JWPJVZHiMnP5h68sCIH3fxmmLDppvHptVwkLqZ.jpg"
+hero_image: "https://assets.hospitable.com/property_images/2288331/TiUjfnU5ViJHgB2nF6pmiDBrz04muMdaeaHsHC3k.jpg"
 author:
   name: "Brijen and Disha, Spring Line Stays"
   bio: "Brijen and Disha host Aurora Vista in Oak Harbor and Spring Line Stays homes in Colorado Springs, Gainesville, and Panama City Beach."
