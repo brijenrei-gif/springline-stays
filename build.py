@@ -43,13 +43,22 @@ def utm_url(url, campaign):
     q.update({'utm_source':'springlinestays','utm_medium':'organic','utm_campaign':campaign})
     return parts._replace(query=urlencode(q)).geturl()
 
+def clean_url(url):
+    """Extensionless canonical form: strip .html before query/fragment."""
+    if not url:
+        return url
+    return re.sub(r'\.html(?=($|[?#]))', '', url)
+
 def load_cleanup():
     path = os.path.join(BASE_DIR, 'config', 'cleanup.yaml')
     if not os.path.exists(path):
         return {}
     with open(path, encoding='utf-8') as f:
         data = yaml.safe_load(f) or {}
-    return {e['url']: e for e in data.get('redirects', [])}
+    out = {}
+    for e in data.get('redirects', []):
+        e = dict(e); e['target'] = clean_url(e['target']); out[e['url']] = e
+    return out
 
 def webp_variant(web_path):
     """Map a local /static image to a .webp variant built into public/."""
@@ -72,6 +81,9 @@ def webp_variant(web_path):
     return webp
 
 def process_post_html(html_content, slug):
+    # Internal .html hrefs -> extensionless canonical (one hop, no 308 chain)
+    html_content = re.sub(r'href="((?:https://www\.springlinestays\.com)?/[^"]*?)\.html(?=([?#"]|$))',
+                          lambda m: 'href="' + m.group(1), html_content)
     # UTM on booking links, campaign = post slug
     def fix_link(m):
         return 'href="' + utm_url(m.group(1), slug) + '"'
@@ -355,7 +367,7 @@ def collect_posts(properties):
                 'content': html_content,
                 'reading_time': meta.get('reading_time', 5),
                 'slug': slug,
-                'url': f'/{market_id}/blog/{slug}.html',
+                'url': f'/{market_id}/blog/{slug}',
             }
             posts.append(post)
 
@@ -421,7 +433,7 @@ def verify_assets_and_links(all_posts, markets, properties, cleanup=None):
             href = m.group(1).split('#')[0].split('?')[0]
             if href.startswith('/') and not href.startswith('/static/') and href not in valid_routes:
                 # pagination and redirect stubs are valid generated routes
-                if '/page/' in href or href in cleanup:
+                if '/page/' in href or href in cleanup or href + '.html' in cleanup or clean_url(href) in {clean_url(k) for k in cleanup}:
                     continue
                 errors.append(f"broken internal link {href}")
         if errors:
@@ -594,7 +606,7 @@ def build():
 
     cleanup = load_cleanup()
     print(f"  Cleanup batch 1: {len(cleanup)} merged/removed urls -> redirect stubs")
-    all_posts = [p for p in all_posts if p['url'] not in cleanup]
+    all_posts = [p for p in all_posts if p['url'] not in cleanup and p['url'] + '.html' not in cleanup]
     print(f"  Indexable posts after cleanup: {len(all_posts)}")
     # Verify assets and links (quarantine bad posts, never block deploy)
     quarantined = verify_assets_and_links(all_posts, markets, properties, cleanup)
@@ -868,24 +880,17 @@ def build():
         with open(os.path.join(prop_dir, 'index.html'), 'w', encoding='utf-8') as f:
             f.write(html)
 
-    # ─── Redirect stubs for merged/removed posts (GitHub Pages: no 301s) ───
-    print(f"Building {len(cleanup)} redirect stubs...")
-    for entry in cleanup.values():
-        stub_path = os.path.join(OUTPUT_DIR, entry['url'].lstrip('/'))
-        os.makedirs(os.path.dirname(stub_path), exist_ok=True)
-        target = entry['target']
-        stub = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<title>Moved — Springline Stays</title>
-<link rel="canonical" href="{SITE_URL}{target}">
-<meta name="robots" content="noindex,follow">
-<meta http-equiv="refresh" content="0; url={target}">
-</head><body><p>This guide has moved. <a href="{target}">Continue to the updated guide</a>.</p></body></html>"""
-        with open(stub_path, 'w', encoding='utf-8') as f:
-            f.write(stub)
-    # Cloudflare/Netlify 301 map for later host move
+    # ─── Redirects: Cloudflare _redirects (301, one hop to clean target) ───
+    # No stub files: a static file at the old .html path shadows the CF rule.
+    print(f"Building _redirects for {len(cleanup)} merged/removed + {len(all_posts)} kept .html urls...")
     with open(os.path.join(OUTPUT_DIR, '_redirects'), 'w', encoding='utf-8') as f:
         for entry in cleanup.values():
             f.write(f"{entry['url']} {entry['target']} 301\n")
+            clean_src = clean_url(entry['url'])
+            if clean_src != entry['url']:
+                f.write(f"{clean_src} {entry['target']} 301\n")
+        for post in all_posts:
+            f.write(f"{post['url']}.html {post['url']} 301\n")
 
     # ─── Build Sitemap ───
     print("Building sitemap.xml...")
