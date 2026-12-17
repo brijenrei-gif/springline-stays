@@ -1,117 +1,106 @@
+# Mentorship page. Operator-to-operator education, priced Dec 16, 2026.
+# No income guarantees; not tax, legal, or investment advice.
+
 hero:
-  title: "Learn to Self-Manage Your Rental"
-  subtitle: "Stop paying 20% to a property manager. In 12 months, I'll teach you everything I know — then you keep 100% of your profits."
-  cta_text: "Book a Free Strategy Call"
+  eyebrow: "Operator-to-operator mentorship"
+  title: "Learn to run your rental like an operator"
+  subtitle: >-
+    An 8-week cohort for W-2 professionals buying a first short-term rental
+    and hosts with 1 to 3 homes who feel stuck. Live teardowns of real
+    portfolios, the systems behind ours, and no guru promises.
+  cta_text: "Start with a $299 strategy session"
   cta_link: "/contact/"
+  secondary_text: "See the curriculum"
+  secondary_link: "#curriculum"
+
+proof:
+  - value: "7"
+    label: "homes operated"
+  - value: "4"
+    label: "markets"
+  - value: "422"
+    label: "bookings in 2026"
+  - value: "$524,499"
+    label: "host revenue in 2026"
 
 intro:
-  headline: "What If You Could Fire Your Property Manager?"
-  body: >
-    Most property managers take 20% of your gross revenue — year after year.
-    On a property earning $60,000/year, that's $12,000 out of your pocket annually.
-    Over 5 years? That's $60,000 you'll never see again.
-    I built my own systems, hired my own teams, and self-manage multiple
-    short-term rentals across multiple states. Now I'm offering to teach you
-    exactly how I do it.
+  headline: "Who this is for"
+  body: >-
+    Most hosting advice comes from people selling courses, not running
+    homes. We operate 7 homes across 4 markets, and this mentorship teaches
+    the operating system behind them: underwriting, setup, pricing, guest
+    operations, and direct booking. It fits two people: the professional
+    buying a first STR who wants to avoid expensive beginner mistakes, and
+    the host with 1 to 3 homes whose pricing, reviews, or workload has
+    plateaued. It does not fit anyone looking for guaranteed income or a
+    passive shortcut; hosting is a business, and we teach it that way.
 
 pricing:
-  mentorship_fee: "$4,500"
-  commission_rate: "10%"
-  pm_rate: "20%"
-  duration: "12 months"
-  tagline: "One investment. Lifetime of savings."
-  comparison:
-    - label: "Traditional PM (20%)"
-      year1: "$12,000"
-      year2: "$12,000/yr"
-      year5: "$60,000"
-    - label: "Self-Management Mentorship"
-      year1: "$4,500 + 10% ($6,000)"
-      year2: "$0"
-      year5: "$10,500 total"
-    - label: "Your Savings Over 5 Years"
-      year1: ""
-      year2: ""
-      year5: "$49,500"
+  - name: "Strategy session"
+    price: "$299"
+    detail: "One focused session on your deal, listing, or pricing, with written next steps."
+    includes:
+      - "Review of one property, deal, or listing before the call"
+      - "Live teardown and honest go or no-go thinking"
+      - "Written action list you keep either way"
+  - name: "Founding cohort"
+    price: "$997"
+    detail: "8-week founding cohort, maximum 10 people. Regular price $1,997 after the founding round."
+    includes:
+      - "8 weekly live sessions with the full curriculum below"
+      - "Templates: underwriting, setup budget, guest messages, cleaner checklists"
+      - "Live teardown of your listing or target deal"
+      - "Small group, maximum 10, so questions get answered"
+  - name: "1:1 mentorship"
+    price: "$3,450"
+    detail: "Five private calls for owners who want direct, property-specific guidance."
+    includes:
+      - "5 private calls scheduled around your launch or reset"
+      - "Review of your numbers, listing, and pricing between calls"
+      - "Priority answers between sessions during the engagement"
 
-phases:
-  - id: "setup"
-    title: "Setup & Launch"
-    timeline: "Months 1–2"
-    icon: "🚀"
-    checklist:
-      - "Listing audit & optimization (titles, photos, descriptions)"
-      - "Pricing tool setup (PriceLabs or similar)"
-      - "Channel manager & OTA configuration"
-      - "Smart lock, cameras, and tech stack installation"
-      - "Guest communication templates & automation"
-      - "Cleaning team recruitment & vetting"
-  - id: "operations"
-    title: "Live Operations"
-    timeline: "Months 3–6"
-    icon: "⚙️"
-    checklist:
-      - "Real-time support during your first bookings"
-      - "Guest issue resolution — I walk you through it live"
-      - "Maintenance vendor network setup"
-      - "Bookkeeping & expense tracking system"
-      - "Review management & response strategy"
-      - "Revenue optimization & seasonal pricing"
-  - id: "independence"
-    title: "Independence"
-    timeline: "Months 7–12"
-    icon: "🎯"
-    checklist:
-      - "You run everything — I'm on-call for escalations"
-      - "Monthly check-ins & performance reviews"
-      - "Advanced strategies: multi-property, direct booking site"
-      - "Emergency runbook & contingency planning"
-      - "Final handoff: SOPs, vendor contacts, full system access"
-      - "Graduation — you're a self-managing operator"
-
-deliverables:
-  - icon: "📋"
-    title: "Complete SOP Library"
-    description: "Step-by-step procedures for every aspect of STR operations — check-in, cleaning, maintenance, emergencies."
-  - icon: "📱"
-    title: "Tech Stack Blueprint"
-    description: "Exact tools, apps, and automations I use daily. No guessing — just plug and play."
-  - icon: "🤝"
-    title: "Vendor Network"
-    description: "My vetted cleaners, handymen, and contractors. Relationships that took years to build."
-  - icon: "💰"
-    title: "Pricing Playbook"
-    description: "Dynamic pricing strategies, seasonal adjustments, and competitor analysis frameworks."
-  - icon: "📞"
-    title: "Guest Communication Templates"
-    description: "Pre-written messages for every scenario — booking confirmations, check-in instructions, reviews, complaints."
-  - icon: "📊"
-    title: "Financial Dashboard"
-    description: "Spreadsheets and tracking tools to monitor revenue, expenses, and profitability per property."
+curriculum:
+  - week: "Week 1"
+    title: "Market and deal underwriting"
+    body: "How to read a market, estimate revenue honestly, and kill a bad deal on paper before it costs real money."
+  - week: "Week 2"
+    title: "Financing and entity basics"
+    body: "Loan and entity concepts every owner should understand, and when to bring in your own CPA and attorney. Education only, not advice."
+  - week: "Week 3"
+    title: "Setup and furnishing budget"
+    body: "Where furnishing money earns reviews and bookings, where it disappears, and how to budget a launch."
+  - week: "Week 4"
+    title: "Listing and photos"
+    body: "Titles, photo order, and descriptions that set accurate expectations and convert browsers into guests."
+  - week: "Week 5"
+    title: "Pricing systems"
+    body: "Dynamic pricing setup, minimum stays, event calendars, and the weekly review habit that keeps rates honest."
+  - week: "Week 6"
+    title: "Guest ops and cleaners"
+    body: "Messaging templates, turnover checklists, cleaner management, and handling the 11 p.m. problem calmly."
+  - week: "Week 7"
+    title: "Direct booking and SEO"
+    body: "Why a direct channel matters, what a simple booking site needs, and how content supports it over time."
+  - week: "Week 8"
+    title: "Taxes, records, and the scaling decision"
+    body: "Record-keeping basics, what to track for your CPA, and an honest framework for deciding whether to add a second home."
 
 faq:
-  - question: "How is this different from a course?"
-    answer: "Courses are passive — you watch videos alone. This is 1-on-1 mentorship with an active operator. When your guest locks themselves out at 2am, I'm the one you call. You learn by doing, with real support."
-  - question: "Why do you charge 10% commission during the year?"
-    answer: "It aligns our incentives. I make more when you make more, so I'm motivated to help you maximize revenue — not just collect a flat fee and disappear."
-  - question: "What happens after the 12 months?"
-    answer: "You're fully independent. No ongoing fees, no commission split. You keep 100% of your revenue and own all the systems, templates, and vendor relationships."
-  - question: "Can I do this if my property is in a different city?"
-    answer: "Yes. The operational systems and strategies are market-agnostic. I'll help you adapt them to your specific location. The only market-specific piece is vendor sourcing, which we'll do together."
-  - question: "What if I already have a property manager?"
-    answer: "Perfect — we'll build your self-management systems in parallel. When you're ready, you transition smoothly with zero downtime. Most owners can transition within the first 3 months."
-  - question: "How many mentees do you take at once?"
-    answer: "I cap it at 5 active mentees to ensure quality. This isn't a mass-market product — it's hands-on coaching."
-  - question: "What if self-management isn't for me?"
-    answer: "We'll know within the first 60 days. If it's genuinely not a fit, we'll discuss options. But honestly? If you're organized enough to own an investment property, you can self-manage one."
+  - question: "How much does mentorship cost?"
+    answer: "A strategy session is $299. The 8-week founding cohort is $997, with regular pricing of $1,997 after the founding round. Private 1:1 mentorship is $3,450 for five calls."
+  - question: "How long is the cohort and how big is it?"
+    answer: "Eight weeks, one live session per week, with a maximum of 10 people so every portfolio gets real attention."
+  - question: "Do you guarantee income or bookings?"
+    answer: "No. We teach systems and show our own operating numbers for context. Your results depend on your market, property, pricing, and execution, and no outcome is guaranteed."
+  - question: "Is this tax or legal advice?"
+    answer: "No. The curriculum covers concepts and record-keeping so you can have better conversations with your own CPA and attorney. It is education, not professional advice."
+  - question: "I already own a rental. Is this still useful?"
+    answer: "Yes, if pricing, reviews, or workload have plateaued. Hosts with 1 to 3 homes bring their listing for a live teardown and rebuild the systems around it."
+  - question: "What if I want it run for me instead?"
+    answer: "Look at co-hosting: we run messaging, pricing, channels, and turnovers inside your listing at 15% standard or 20% full, and you keep your reviews and payouts."
 
-social_proof:
-  stats:
-    - value: "8+"
-      label: "Properties Managed"
-    - value: "4"
-      label: "Markets"
-    - value: "$0"
-      label: "Paid to Property Managers"
-    - value: "100%"
-      label: "Revenue Kept"
+disclaimer: >-
+  Mentorship is education from an active operator. It is not tax, legal,
+  financial, or investment advice, and it does not guarantee income,
+  bookings, occupancy, or profit. Our portfolio figures describe our own
+  homes in 2026 and do not predict your results.

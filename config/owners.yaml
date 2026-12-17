@@ -1,0 +1,307 @@
+# Owners / co-hosting pages. Data-driven: templates/owners.html renders each
+# entry in `pages`; build.py routes /owners/<slug>/ (hub slug is "").
+# Proof numbers are the only verified figures approved Dec 16, 2026.
+# No revenue, occupancy, or income guarantees anywhere on these pages.
+
+proof:
+  - value: "7"
+    label: "homes operated"
+  - value: "4"
+    label: "markets"
+  - value: "422"
+    label: "bookings in 2026"
+  - value: "$524,499"
+    label: "host revenue in 2026"
+
+fees:
+  - name: "Standard co-hosting"
+    rate: "15%"
+    summary: "Guest messaging, pricing, channel management, cleaner coordination, and owner reporting."
+    includes:
+      - "Guest messaging before, during, and after each stay"
+      - "Dynamic pricing setup and ongoing adjustments"
+      - "Listing and calendar management across your channels"
+      - "Cleaner scheduling and turnover coordination"
+      - "Monthly owner reporting"
+  - name: "Full co-hosting"
+    rate: "20%"
+    summary: "Everything in Standard, plus direct-booking and deeper revenue management."
+    includes:
+      - "Everything in Standard co-hosting"
+      - "Direct-booking channel setup and management"
+      - "Event and seasonal pricing reviews"
+      - "Listing content and photo-order reviews"
+      - "Quarterly revenue and pricing review with you"
+
+disclaimer: >-
+  Co-hosting is remote-first operations support. You keep your listing, your
+  reviews, and your payouts. We do not guarantee revenue, occupancy, or
+  profit, and nothing here is legal, tax, or investment advice. Availability
+  is limited and confirmed case by case after a fit call.
+
+pages:
+  - slug: ""
+    title: "For Vacation Rental Owners | Springline Stays"
+    description: "Remote-first co-hosting for vacation rental owners in four markets. Keep your listing and payouts; we run messaging, pricing, and turnovers."
+    eyebrow: "For owners"
+    h1: "You own the home. We run the day to day."
+    intro: >-
+      Springline Stays operates 7 homes across 4 markets. Our co-hosting
+      service brings those same systems to owners who want the income without
+      the 11 p.m. guest messages: pricing, channel management, guest
+      communication, and cleaner coordination, handled remotely while you
+      keep your listing, your reviews, and your payouts.
+    show_proof: true
+    show_fees: true
+    sections:
+      - heading: "Who this fits"
+        body: "Co-hosting works best for owners who already have a rentable home and a local cleaner, but are tired of running the operation themselves."
+        bullets:
+          - "Self-managing owners with 1 to 3 homes who want their evenings back"
+          - "Second-home owners listed on one channel who want wider distribution"
+          - "Investors whose home is underperforming on pricing or response time"
+          - "Owners who want to keep their own listing, reviews, and payout account"
+      - heading: "How it works"
+        body: "We start with a short fit call and a one-page listing audit. If it is a fit, we agree the fee tier, connect your channels and pricing, and run a 90-day pilot so both sides can judge the working relationship on real bookings, not promises."
+        bullets:
+          - "Revenue estimate first: a range for your home, with the assumptions shown"
+          - "15-minute fit call to check market, cleaner coverage, and expectations"
+          - "Free one-page listing audit before any agreement"
+          - "90-day pilot, then month to month"
+      - heading: "Our markets"
+        body: "We co-host where we already operate, because local pricing patterns and cleaner networks matter more than a national footprint."
+        bullets:
+          - "Colorado Springs, Colorado"
+          - "Gainesville, Florida"
+          - "Panama City Beach, Florida"
+          - "Whidbey Island, Washington"
+    faq:
+      - question: "What does co-hosting cost?"
+        answer: "Standard co-hosting is 15% and full co-hosting, with direct-booking and deeper revenue management, is 20%. The exact scope is agreed in writing before we start."
+      - question: "Do I keep my listing and payouts?"
+        answer: "Yes. You keep your listing, your reviews, and your payout account. We work as your co-host inside your accounts rather than moving your home onto ours."
+      - question: "Do you guarantee revenue or occupancy?"
+        answer: "No. We will show you a revenue range and the assumptions behind it, and we report actuals every month, but no honest operator can guarantee bookings or income."
+      - question: "Which markets do you cover?"
+        answer: "Colorado Springs, Gainesville, Panama City Beach, and Whidbey Island: the four markets where we operate our own homes."
+      - question: "What do I still handle myself?"
+        answer: "You keep ownership decisions, major repairs, insurance, permits, and taxes. We coordinate cleaners and flag maintenance; in-person work stays with your local vendors."
+    cta_text: "Get a revenue estimate"
+    cta_link: "/owners/revenue-estimate/"
+    secondary_text: "See co-hosting details"
+    secondary_link: "/owners/co-hosting/"
+
+  - slug: "co-hosting"
+    title: "Vacation Rental Co-Hosting | Springline Stays"
+    description: "Remote-first Airbnb co-hosting at 15% standard or 20% full. Guest messaging, dynamic pricing, channels, and cleaner coordination included."
+    eyebrow: "Co-hosting"
+    h1: "Co-hosting, run like an operator"
+    intro: >-
+      A co-host runs the operation inside your listing: guest messaging,
+      pricing, calendars, and turnovers. You stay the owner of record, with
+      your reviews and payouts intact. We run 7 homes across 4 markets this
+      way, and co-hosting applies the same systems to yours.
+    show_proof: true
+    show_fees: true
+    sections:
+      - heading: "What is included"
+        bullets:
+          - "Guest messaging: inquiries, check-in instructions, in-stay help, and review follow-up"
+          - "Dynamic pricing: base rates, minimum stays, and event and seasonal adjustments"
+          - "Channel management: Airbnb, Vrbo, and other channels kept in sync"
+          - "Cleaner coordination: scheduling, turnover checklists, and restock flags"
+          - "Owner reporting: monthly bookings, revenue, and pricing notes"
+          - "Full tier adds direct-booking setup and quarterly revenue reviews"
+      - heading: "What is not included"
+        body: "Being clear about the edges protects both sides. Co-hosting is not full local property management."
+        bullets:
+          - "In-person maintenance, repairs, or inspections"
+          - "Furnishing, renovations, or interior design"
+          - "Real estate brokerage, buying, or selling advice"
+          - "Tax, legal, insurance, or permit advice"
+          - "Guaranteed revenue, occupancy, or profit of any kind"
+      - heading: "What we need from you"
+        bullets:
+          - "A rentable, permitted home with working smart-lock or keypad access"
+          - "A reliable local cleaner, or willingness to hire one we help you vet"
+          - "A small maintenance budget and a local handyperson for in-person issues"
+          - "Owner access to your listing accounts so we can work as co-host"
+    faq:
+      - question: "How is co-hosting different from a property manager?"
+        answer: "A traditional manager often lists the home under their account and charges 20 to 35% or more. Co-hosting keeps the listing, reviews, and payouts with you, focuses on the remote operation, and costs 15% standard or 20% full here."
+      - question: "How do fees get paid?"
+        answer: "The fee percentage and payment mechanics are set out in the co-hosting agreement before launch, using the payout options your channels support."
+      - question: "Can I still block dates for my own stays?"
+        answer: "Yes. It is your home. You block owner dates on the calendar and we price and manage around them."
+      - question: "What if it is not working?"
+        answer: "We start with a 90-day pilot. If the fit is wrong, you keep your listing, reviews, and booking history, because they were always yours."
+    cta_text: "Get a revenue estimate"
+    cta_link: "/owners/revenue-estimate/"
+    secondary_text: "Back to owners"
+    secondary_link: "/owners/"
+
+  - slug: "colorado-springs"
+    title: "Colorado Springs Airbnb Co-Hosting | Springline Stays"
+    description: "Colorado Springs vacation rental co-hosting from an operator with homes in the market. Messaging, pricing, and turnovers at 15% or 20%."
+    eyebrow: "Owners · Colorado Springs"
+    h1: "Colorado Springs co-hosting"
+    intro: >-
+      Colorado Springs demand swings with summer travel, fall color, and
+      event weekends, and it rewards homes that price the calendar well and
+      answer guests fast. We operate homes in this market and co-host for
+      owners who want that system without running it nightly.
+    show_proof: true
+    show_fees: true
+    sections:
+      - heading: "What we watch in this market"
+        bullets:
+          - "Summer and holiday peaks priced ahead, not discounted late"
+          - "Shoulder-season minimum stays that protect weekends without blocking bookings"
+          - "Hot tub, game room, and group amenities called out where they earn their keep"
+          - "Snow and weather messaging so guests arrive prepared, not surprised"
+      - heading: "What co-hosting covers here"
+        body: "Guest messaging, dynamic pricing, channel management, cleaner coordination, and monthly reporting, at 15% standard or 20% full with direct-booking and deeper revenue management. You keep your listing, reviews, and payouts."
+    faq:
+      - question: "Do you operate your own homes in Colorado Springs?"
+        answer: "Yes. Colorado Springs is one of the four markets where we run our own homes, which is why we co-host here."
+      - question: "What does Colorado Springs co-hosting cost?"
+        answer: "15% for standard co-hosting or 20% for full co-hosting with direct-booking and deeper revenue management."
+      - question: "Do you guarantee bookings in peak season?"
+        answer: "No. We price and manage for the season and report actuals monthly, but bookings and revenue are never guaranteed."
+    cta_text: "Get a revenue estimate"
+    cta_link: "/owners/revenue-estimate/"
+    secondary_text: "Co-hosting details"
+    secondary_link: "/owners/co-hosting/"
+
+  - slug: "gainesville"
+    title: "Gainesville Airbnb Co-Hosting | Springline Stays"
+    description: "Gainesville vacation rental co-hosting near the University of Florida. Event pricing, messaging, and turnovers at 15% standard or 20% full."
+    eyebrow: "Owners · Gainesville"
+    h1: "Gainesville co-hosting"
+    intro: >-
+      Gainesville runs on the University of Florida calendar: football
+      weekends, graduation, move-in, and family visits create sharp demand
+      spikes between quieter stretches. We operate homes here and co-host for
+      owners who want event pricing handled before the calendar fills.
+    show_proof: true
+    show_fees: true
+    sections:
+      - heading: "What we watch in this market"
+        bullets:
+          - "Home-game, graduation, and move-in weekends priced as the events they are"
+          - "Minimum stays set so one cheap night cannot block a premium weekend"
+          - "Family-visit and campus-trip messaging that answers parking and distance questions early"
+          - "Quieter weeks priced to compete without training guests to wait for discounts"
+      - heading: "What co-hosting covers here"
+        body: "Guest messaging, dynamic pricing, channel management, cleaner coordination, and monthly reporting, at 15% standard or 20% full with direct-booking and deeper revenue management. You keep your listing, reviews, and payouts."
+    faq:
+      - question: "Do you operate your own homes in Gainesville?"
+        answer: "Yes. Gainesville is one of the four markets where we run our own homes, close to the University of Florida."
+      - question: "What does Gainesville co-hosting cost?"
+        answer: "15% for standard co-hosting or 20% for full co-hosting with direct-booking and deeper revenue management."
+      - question: "Can you guarantee football-weekend revenue?"
+        answer: "No. Event weekends are priced deliberately and reported honestly, but no specific revenue or occupancy is guaranteed."
+    cta_text: "Get a revenue estimate"
+    cta_link: "/owners/revenue-estimate/"
+    secondary_text: "Co-hosting details"
+    secondary_link: "/owners/co-hosting/"
+
+  - slug: "panama-city-beach"
+    title: "Panama City Beach Airbnb Co-Hosting | Springline Stays"
+    description: "Panama City Beach vacation rental co-hosting from a local operator. Seasonal pricing, guest messaging, and turnovers at 15% or 20%."
+    eyebrow: "Owners · Panama City Beach"
+    h1: "Panama City Beach co-hosting"
+    intro: >-
+      Panama City Beach is a strongly seasonal beach market: spring break and
+      summer carry the year, and the shoulder months decide whether the
+      annual numbers work. We operate in this market and co-host for owners
+      who want pricing and guest operations handled year-round.
+    show_proof: true
+    show_fees: true
+    sections:
+      - heading: "What we watch in this market"
+        bullets:
+          - "Spring break and summer weeks priced early, with minimum stays that fit beach trips"
+          - "Shoulder-season offers aimed at longer, quieter stays rather than blanket discounts"
+          - "Beach-day details in messaging: gear, parking, and check-in timing"
+          - "Storm-season communication that is calm, factual, and early"
+      - heading: "What co-hosting covers here"
+        body: "Guest messaging, dynamic pricing, channel management, cleaner coordination, and monthly reporting, at 15% standard or 20% full with direct-booking and deeper revenue management. You keep your listing, reviews, and payouts."
+    faq:
+      - question: "Do you operate in Panama City Beach yourselves?"
+        answer: "Yes. Panama City Beach is one of the four markets where we run our own rental."
+      - question: "What does Panama City Beach co-hosting cost?"
+        answer: "15% for standard co-hosting or 20% for full co-hosting with direct-booking and deeper revenue management."
+      - question: "Do you guarantee summer occupancy?"
+        answer: "No. We manage pricing and operations for the season and report actuals, but occupancy and revenue are never guaranteed."
+    cta_text: "Get a revenue estimate"
+    cta_link: "/owners/revenue-estimate/"
+    secondary_text: "Co-hosting details"
+    secondary_link: "/owners/co-hosting/"
+
+  - slug: "whidbey-island"
+    title: "Whidbey Island Airbnb Co-Hosting | Springline Stays"
+    description: "Whidbey Island vacation rental co-hosting from an operator in the market. Seasonal pricing, messaging, and turnovers at 15% or 20%."
+    eyebrow: "Owners · Whidbey Island"
+    h1: "Whidbey Island co-hosting"
+    intro: >-
+      Whidbey Island guests come for Puget Sound views, quiet weekends, and
+      summer days on the water, and they book homes that communicate clearly
+      about ferries, weather, and what is actually in the house. We operate
+      here and co-host for owners who want the operation handled.
+    show_proof: true
+    show_fees: true
+    sections:
+      - heading: "What we watch in this market"
+        bullets:
+          - "Summer and holiday weekends priced ahead of the booking curve"
+          - "Weekend minimum stays balanced against midweek longer stays"
+          - "Ferry, parking, and arrival messaging that prevents first-night friction"
+          - "Hot tub and view amenities maintained in the listing copy and photos"
+      - heading: "What co-hosting covers here"
+        body: "Guest messaging, dynamic pricing, channel management, cleaner coordination, and monthly reporting, at 15% standard or 20% full with direct-booking and deeper revenue management. You keep your listing, reviews, and payouts."
+    faq:
+      - question: "Do you operate your own home on Whidbey Island?"
+        answer: "Yes. Whidbey Island is one of the four markets where we run our own rental."
+      - question: "What does Whidbey Island co-hosting cost?"
+        answer: "15% for standard co-hosting or 20% for full co-hosting with direct-booking and deeper revenue management."
+      - question: "Do you guarantee weekend bookings?"
+        answer: "No. We price and manage deliberately and report actuals monthly, but bookings and revenue are never guaranteed."
+    cta_text: "Get a revenue estimate"
+    cta_link: "/owners/revenue-estimate/"
+    secondary_text: "Co-hosting details"
+    secondary_link: "/owners/co-hosting/"
+
+  - slug: "revenue-estimate"
+    title: "Vacation Rental Revenue Estimate | Springline Stays"
+    description: "Request a no-obligation revenue range for your vacation rental in Colorado Springs, Gainesville, Panama City Beach, or Whidbey Island."
+    eyebrow: "Revenue estimate"
+    h1: "What could your home earn?"
+    intro: >-
+      Tell us where the home is and how many bedrooms it has, and we will
+      reply with a revenue range and the assumptions behind it: comparable
+      homes, seasonality, and the channels we would list on. It is an
+      estimate to start a conversation, not a promise of results.
+    show_proof: true
+    show_fees: false
+    form: true
+    sections:
+      - heading: "What you get back"
+        bullets:
+          - "A low to high annual revenue range for your home"
+          - "The assumptions behind it, in plain language"
+          - "What we would change first: pricing, channels, or listing"
+          - "No obligation, and no pressure to sign anything"
+      - heading: "What we need"
+        body: "Your name and email, the home's address or neighborhood, bedroom and bathroom count, and a link to your current listing if you have one. The form below opens your email app with those details ready to send."
+    faq:
+      - question: "Is the revenue estimate guaranteed?"
+        answer: "No. It is a range based on comparable homes and seasonality, with assumptions shown. Actual revenue depends on the home, pricing, reviews, and market conditions."
+      - question: "Does requesting an estimate commit me to anything?"
+        answer: "No. It starts a conversation. Co-hosting only begins after a fit call, a listing audit, and a written agreement."
+      - question: "Which markets can you estimate?"
+        answer: "Colorado Springs, Gainesville, Panama City Beach, and Whidbey Island, the four markets where we operate our own homes."
+    cta_text: "Email your estimate request"
+    cta_link: "/owners/revenue-estimate/"
+    secondary_text: "See co-hosting details"
+    secondary_link: "/owners/co-hosting/"

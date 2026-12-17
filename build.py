@@ -410,7 +410,10 @@ def verify_assets_and_links(all_posts, markets, properties, cleanup=None):
     Also scans templates for known-broken link patterns."""
     print("Verifying assets and links...")
     cleanup = cleanup or {}
-    valid_routes = {'/', '/blog/', '/contact/', '/faq/', '/property-management/', '/mentorship/'}
+    valid_routes = {'/', '/blog/', '/contact/', '/faq/', '/property-management/', '/mentorship/',
+                    '/owners/', '/owners/co-hosting/', '/owners/colorado-springs/',
+                    '/owners/gainesville/', '/owners/panama-city-beach/',
+                    '/owners/whidbey-island/', '/owners/revenue-estimate/'}
     for m in markets:
         valid_routes.add(f"/{m['id']}/")
         valid_routes.add(f"/{m['id']}/blog/")
@@ -755,6 +758,32 @@ def build():
     )
     with open(os.path.join(mentorship_dir, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(mentorship_html)
+
+    # ─── Build Owners Pages (hub, co-hosting, markets, revenue estimate) ───
+    print("Building owners pages...")
+    owners_template = env.get_template('owners.html')
+    owners_config_path = os.path.join(os.path.dirname(CONFIG_PATH), 'owners.yaml')
+    owners_data = {}
+    if os.path.exists(owners_config_path):
+        with open(owners_config_path, 'r', encoding='utf-8') as f:
+            owners_data = yaml.safe_load(f) or {}
+    for page in owners_data.get('pages', []):
+        slug = page.get('slug', '')
+        route = f"/owners/{slug}/" if slug else "/owners/"
+        add_url(route)
+        page_dir = os.path.join(OUTPUT_DIR, route.strip('/'))
+        os.makedirs(page_dir, exist_ok=True)
+        owners_html = owners_template.render(
+            booking_domain=utm_url(brand.get('hospitable_base', '#'), 'site-nav'),
+            request_path=route,
+            page=page,
+            proof=owners_data.get('proof', []),
+            fees=owners_data.get('fees', []),
+            disclaimer=owners_data.get('disclaimer', ''),
+        )
+        with open(os.path.join(page_dir, 'index.html'), 'w', encoding='utf-8') as f:
+            f.write(owners_html)
+        print(f"  Built {route}")
 
     # ─── Build Topic Blog Posts (Non-Market Categories) ───
     all_market_ids = set(p['market'] for p in all_posts)
