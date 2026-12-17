@@ -812,6 +812,17 @@ def build():
         
         topic_name = topic_id.replace('-', ' ').title()
         synthetic_market = {'id': topic_id, 'name': topic_name}
+
+        # Topic hub + blog index: post breadcrumbs/tags link to
+        # /{topic}/ and /{topic}/blog/; both must exist (audit Dec 17:
+        # /travel-tips/, /travel-tips/blog/, /property-management/blog/ 404).
+        render_blog_index(f"/{topic_id}/blog/", topic_posts, synthetic_market,
+            f"Blog — {topic_name} — Springline Stays",
+            f"{topic_name} guides and tips from Springline Stays.")
+        if topic_id != 'property-management':
+            render_blog_index(f"/{topic_id}/", topic_posts, synthetic_market,
+                f"{topic_name} — Springline Stays",
+                f"{topic_name} guides and tips from Springline Stays.")
         
         for post in topic_posts:
             print(f"  Building {topic_id} post: {post['slug']}...")
