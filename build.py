@@ -413,7 +413,7 @@ def verify_assets_and_links(all_posts, markets, properties, cleanup=None):
     valid_routes = {'/', '/blog/', '/contact/', '/faq/', '/property-management/', '/mentorship/',
                     '/owners/', '/owners/co-hosting/', '/owners/colorado-springs/',
                     '/owners/gainesville/', '/owners/panama-city-beach/',
-                    '/owners/whidbey-island/', '/owners/revenue-estimate/'}
+                    '/owners/whidbey-island/', '/owners/revenue-estimate/', '/thank-you/', '/mentorship/checklist/'}
     for m in markets:
         valid_routes.add(f"/{m['id']}/")
         valid_routes.add(f"/{m['id']}/blog/")
@@ -783,6 +783,14 @@ def build():
         )
         with open(os.path.join(page_dir, 'index.html'), 'w', encoding='utf-8') as f:
             f.write(owners_html)
+        print(f"  Built {route}")
+
+    # Thank-you + mentorship checklist lead magnet
+    for route, tmpl in [('/thank-you/', 'thank_you.html'), ('/mentorship/checklist/', 'checklist.html')]:
+        add_url(route)
+        d = os.path.join(OUTPUT_DIR, route.strip('/')); os.makedirs(d, exist_ok=True)
+        html = env.get_template(tmpl).render(request_path=route, booking_domain=utm_url(brand.get('hospitable_base','#'),'checklist'))
+        open(os.path.join(d,'index.html'),'w',encoding='utf-8').write(html)
         print(f"  Built {route}")
 
     # ─── Build Topic Blog Posts (Non-Market Categories) ───

@@ -50,15 +50,19 @@
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div class="bg-white/5 rounded-2xl border border-white/10 p-8 md:p-10">
             <h2 class="text-3xl font-bold mb-3">Request your estimate</h2>
-            <p class="text-brand-cream/70 font-body mb-8">Fill this in and send it from your email app. We reply with a range and the assumptions behind it.</p>
-            <form action="/contact/" method="get" class="space-y-5">
+            <p class="text-brand-cream/70 font-body mb-8">Fill this in. We reply with a range and the assumptions behind it.</p>
+            <form id="revenue-estimate" data-lead-form action="https://formspree.io/f/mreodvbk" method="POST" class="space-y-5">
+<input type="hidden" name="_subject" value="Spring Line Stays revenue estimate request">
+<input type="hidden" name="_next" value="https://www.springlinestays.com/thank-you/">
+<input type="hidden" name="utm_source" class="utm-field"><input type="hidden" name="utm_medium" class="utm-field"><input type="hidden" name="utm_campaign" class="utm-field">
+<script>document.querySelectorAll(".utm-field").forEach(function(f){f.value=new URLSearchParams(location.search).get(f.name)||"";});</script>
                 <div>
                     <label for="owner-name" class="block text-sm font-medium text-brand-cream/80 mb-1">Name</label>
                     <input type="text" id="owner-name" name="Name" required class="block w-full rounded-md bg-white/5 border border-white/10 focus:border-brand-gold focus:ring-brand-gold text-brand-cream p-3">
                 </div>
                 <div>
                     <label for="owner-email" class="block text-sm font-medium text-brand-cream/80 mb-1">Email</label>
-                    <input type="email" id="owner-email" name="Email" required class="block w-full rounded-md bg-white/5 border border-white/10 focus:border-brand-gold focus:ring-brand-gold text-brand-cream p-3">
+                    <input type="email" id="owner-email" name="_replyto" required class="block w-full rounded-md bg-white/5 border border-white/10 focus:border-brand-gold focus:ring-brand-gold text-brand-cream p-3">
                 </div>
                 <div>
                     <label for="owner-address" class="block text-sm font-medium text-brand-cream/80 mb-1">Home address or neighborhood</label>
@@ -78,7 +82,7 @@
                     <label for="owner-listing" class="block text-sm font-medium text-brand-cream/80 mb-1">Current listing link (optional)</label>
                     <input type="url" id="owner-listing" name="Current listing link" class="block w-full rounded-md bg-white/5 border border-white/10 focus:border-brand-gold focus:ring-brand-gold text-brand-cream p-3">
                 </div>
-                <button type="submit" class="w-full py-3 px-4 rounded-md text-white bg-brand-gold hover:bg-brand-gold/90 font-medium transition-colors duration-200">Send via your email app</button>
+                <button type="submit" class="w-full py-3 px-4 rounded-md text-white bg-brand-gold hover:bg-brand-gold/90 font-medium transition-colors duration-200">Request my estimate</button>
                 <p class="text-sm text-brand-cream/50 font-body">No account, no obligation. The estimate is a range with assumptions shown, never a guarantee.</p>
             </form>
         </div>
