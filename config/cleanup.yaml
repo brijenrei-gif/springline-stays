@@ -826,3 +826,49 @@ redirects:
   kind: remove
   area: travel-tips
   slug: your-ultimate-guide-to-planning-a-stress-free
+# Legacy /blog/ URLs earning Search Console clicks, Dec 16 2026 baseline (128/289 clicks).
+- url: /blog/beyond-the-swamp-gainesvilles-best-nature-spots
+  target: /gainesville/blog/beyond-the-swamp-the-ultimate-insiders-guide-to
+  kind: legacy-redirect
+  area: gainesville
+  slug: beyond-the-swamp-gainesvilles-best-nature-spots
+- url: /blog/gainesville-coffee-shops-guide
+  target: /gainesville/
+  kind: legacy-redirect
+  area: gainesville
+  slug: gainesville-coffee-shops-guide
+- url: /blog/best-springs-near-gainesville-fl
+  target: /gainesville/
+  kind: legacy-redirect
+  area: gainesville
+  slug: best-springs-near-gainesville-fl
+- url: /blog/foodies-guide-to-gainesville
+  target: /gainesville/blog/the-foodies-guide-to-gainesville-where-to-eat
+  kind: legacy-redirect
+  area: gainesville
+  slug: foodies-guide-to-gainesville
+- url: /blog/gainesville-bucket-list-50-things-to-do
+  target: /gainesville/blog/the-gainesville-foodies-bucket-list-11-cant-miss
+  kind: legacy-redirect
+  area: gainesville
+  slug: gainesville-bucket-list-50-things-to-do
+- url: /blog/ultimate-foodie-guide-to-gainesville
+  target: /gainesville/blog/the-ultimate-foodies-guide-to-gainesville-where-to
+  kind: legacy-redirect
+  area: gainesville
+  slug: ultimate-foodie-guide-to-gainesville
+- url: /blog/where-to-stay-near-university-of-florida
+  target: /gainesville/blog/where-to-stay-in-gainesville-a-locals-guide-12
+  kind: legacy-redirect
+  area: gainesville
+  slug: where-to-stay-near-university-of-florida
+- url: /blog/hidden-gems-gainesville-fl
+  target: /gainesville/blog/gainesville-off-the-beaten-path-a-locals-guide
+  kind: legacy-redirect
+  area: gainesville
+  slug: hidden-gems-gainesville-fl
+- url: /blog/foodies-where-to-eat-in-gainesville-fl
+  target: /gainesville/blog/the-gainesville-foodies-guide-where-to-eat-for
+  kind: legacy-redirect
+  area: gainesville
+  slug: foodies-where-to-eat-in-gainesville-fl

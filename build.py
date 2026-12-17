@@ -700,6 +700,15 @@ def build():
     with open(os.path.join(contact_dir, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(contact_html)
 
+    # ─── 404 Page (Cloudflare Pages serves /404.html with 404 status) ───
+    print("Building 404 page...")
+    notfound_html = env.get_template('404.html').render(
+        booking_domain=utm_url(brand.get('hospitable_base', '#'), 'site-nav'),
+        request_path='/404.html',
+    )
+    with open(os.path.join(OUTPUT_DIR, '404.html'), 'w', encoding='utf-8') as f:
+        f.write(notfound_html)
+
     # ─── Build Property Management Page ───
     print("Building property management page...")
     pm_template = env.get_template('property_management.html')

@@ -266,6 +266,57 @@ markets:
     - '4403'
     notes: 'Three-home comparison Peak cannot copy: 818-1 (walk to stadium, sleeps 6), 818-2 (pet friendly, sleeps 6), 4403
       (sleeps 12, BBQ, near Shands). Verified direct-booking math only after fee check.'
+  - id: gainesville/coffee-shops
+    cluster: coffee-shops
+    primary_keyword: coffee shops gainesville fl
+    secondary_keywords:
+    - best coffee gainesville
+    - gainesville coffee shops guide
+    search_intent: informational
+    winner_url: /gainesville/blog/gainesville-coffee-shops-guide
+    winner_slug: gainesville-coffee-shops-guide
+    winner_title: null
+    disposition: rewrite
+    status: planned
+    property_ids:
+    - '818_1'
+    - '818_2'
+    - '4403'
+    notes: 'Search Console Dec 16 2026: old /blog/gainesville-coffee-shops-guide 22 clicks / 2,757 impressions, removed in cleanup before GSC data. Rewrite verified, then retarget legacy redirect from hub to this URL. Draft only, approval required.'
+  - id: gainesville/springs
+    cluster: springs
+    primary_keyword: best springs near gainesville fl
+    secondary_keywords:
+    - springs near gainesville
+    - gainesville springs
+    search_intent: informational
+    winner_url: /gainesville/blog/best-springs-near-gainesville-fl
+    winner_slug: best-springs-near-gainesville-fl
+    winner_title: null
+    disposition: rewrite
+    status: planned
+    property_ids:
+    - '818_1'
+    - '818_2'
+    - '4403'
+    notes: 'Search Console Dec 16 2026: old /blog/best-springs-near-gainesville-fl 11 clicks / 2,356 impressions. Rewrite with verified drive times, retarget legacy redirect. Draft only, approval required.'
+  - id: gainesville/nature-spots
+    cluster: nature-spots
+    primary_keyword: gainesville nature spots
+    secondary_keywords:
+    - beyond the swamp gainesville
+    - gainesville state parks
+    search_intent: informational
+    winner_url: /gainesville/blog/beyond-the-swamp-gainesvilles-best-nature-spots
+    winner_slug: beyond-the-swamp-gainesvilles-best-nature-spots
+    winner_title: null
+    disposition: rewrite
+    status: planned
+    property_ids:
+    - '818_1'
+    - '818_2'
+    - '4403'
+    notes: 'Search Console Dec 16 2026: old /blog/beyond-the-swamp-gainesvilles-best-nature-spots 44 clicks / 1,650 impressions, top page. Rewrite, retarget legacy redirect from insiders guide. Draft only, approval required.'
 - id: panama-city-beach
   name: Panama City Beach
   state: FL
