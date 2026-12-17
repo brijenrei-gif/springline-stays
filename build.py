@@ -413,7 +413,7 @@ def verify_assets_and_links(all_posts, markets, properties, cleanup=None):
     valid_routes = {'/', '/blog/', '/contact/', '/faq/', '/property-management/', '/mentorship/',
                     '/owners/', '/owners/co-hosting/', '/owners/colorado-springs/',
                     '/owners/gainesville/', '/owners/panama-city-beach/',
-                    '/owners/whidbey-island/', '/owners/revenue-estimate/', '/thank-you/', '/mentorship/checklist/'}
+                    '/owners/whidbey-island/', '/owners/revenue-estimate/', '/thank-you/', '/mentorship/checklist/', '/properties/'}
     for m in markets:
         valid_routes.add(f"/{m['id']}/")
         valid_routes.add(f"/{m['id']}/blog/")
@@ -944,6 +944,22 @@ def build():
         )
         with open(os.path.join(prop_dir, 'index.html'), 'w', encoding='utf-8') as f:
             f.write(html)
+
+    # ─── Properties Index ───
+    print("Building properties index...")
+    add_url("/properties/")
+    props_dir = os.path.join(OUTPUT_DIR, 'properties')
+    os.makedirs(props_dir, exist_ok=True)
+    props_html = env.get_template('properties.html').render(
+        page_title="Our Properties — Vacation Rentals — Springline Stays",
+        page_description="All 7 Springline Stays vacation rentals in Colorado Springs, Gainesville, Panama City Beach, and Whidbey Island. Book direct and skip the Airbnb service fee.",
+        markets=markets,
+        properties=[p for p in properties if p.get('active')],
+        booking_domain=utm_url(brand.get('hospitable_base', '#'), 'site-nav'),
+        request_path='/properties/',
+    )
+    with open(os.path.join(props_dir, 'index.html'), 'w', encoding='utf-8') as f:
+        f.write(props_html)
 
     # ─── Redirects: Cloudflare _redirects (301, one hop to clean target) ───
     # No stub files: a static file at the old .html path shadows the CF rule.
